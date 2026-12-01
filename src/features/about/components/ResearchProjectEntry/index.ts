@@ -1,0 +1,1 @@
+export { ResearchProjectEntry } from './ResearchProjectEntry'

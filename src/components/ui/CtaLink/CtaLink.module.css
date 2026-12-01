@@ -1,0 +1,59 @@
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 9.5rem;
+  padding: 1.1rem 2rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #ecffb1 0%, #d9f68a 55%, #c4e66b 100%);
+  color: #1d2a05;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow:
+    0 6px 0 -1px #93b23e,
+    0 14px 30px -10px rgb(198 230 108 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
+  overflow: hidden;
+  transition:
+    transform 300ms var(--ease-out-expo),
+    box-shadow 300ms var(--ease-out-expo);
+}
+
+/* sheen that crosses on hover */
+.cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.65) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 900ms var(--ease-out-expo);
+}
+
+.cta:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 9px 0 -1px #93b23e,
+    0 22px 40px -12px rgb(198 230 108 / 0.65),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+.cta:hover::after {
+  transform: translateX(120%);
+}
+
+.cta:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 -1px #93b23e,
+    0 8px 16px -8px rgb(198 230 108 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+}

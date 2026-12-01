@@ -1,0 +1,23 @@
+.page {
+  position: relative;
+  overflow-x: clip;
+}
+
+.ambient {
+  position: absolute;
+  inset: -8rem 0 auto;
+  height: 52rem;
+  background:
+    radial-gradient(40% 50% at 12% 20%, rgb(198 230 108 / 0.08), transparent 70%),
+    radial-gradient(35% 45% at 90% 12%, rgb(242 103 42 / 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.timeline {
+  margin-top: clamp(4rem, 8vw, 6rem);
+}

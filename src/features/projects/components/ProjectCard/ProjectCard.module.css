@@ -1,0 +1,103 @@
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-6);
+  padding: clamp(1.1rem, 2vw, 1.6rem) clamp(1.1rem, 3vw, 2.75rem) clamp(1.1rem, 2vw, 1.4rem)
+    clamp(1.1rem, 2vw, 1.5rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-lime-300) -30%, var(--color-lime-500) 45%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 1px 0 rgb(0 0 0 / 0.2);
+  color: var(--color-on-lime);
+  text-decoration: none;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 600ms var(--ease-out-expo),
+    box-shadow 600ms var(--ease-out-expo);
+}
+
+/* Soft sheen that sweeps across on hover */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 900ms var(--ease-out-expo);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 24px 60px -24px rgb(189 232 82 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 0 0 1px rgb(255 255 255 / 0.25) inset;
+}
+
+.card:hover::before {
+  transform: translateX(100%);
+}
+
+.card:focus-visible {
+  outline-offset: 4px;
+}
+
+.body {
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-on-lime-muted);
+  font-size: clamp(0.9375rem, 0.8rem + 0.45vw, 1.3rem);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-tight);
+}
+
+.index {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2em 0.6em;
+  border: 1px solid rgb(18 18 18 / 0.18);
+  border-radius: var(--radius-pill);
+  font-size: 0.7em;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.title {
+  margin-top: 0.15em;
+  font-size: clamp(2rem, 1rem + 3.4vw, 4.1rem);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arrow {
+  width: clamp(2.5rem, 5.2vw, 4.75rem);
+  height: auto;
+  transition: transform 600ms var(--ease-out-expo);
+}
+
+.card:hover .arrow {
+  transform: translate(6px, -6px) rotate(8deg);
+}

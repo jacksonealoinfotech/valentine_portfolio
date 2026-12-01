@@ -1,0 +1,49 @@
+.section {
+  margin-top: clamp(5rem, 11vw, 10rem);
+  scroll-margin-top: calc(var(--header-height) + 2rem);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.title {
+  color: var(--color-text-strong);
+  font-size: clamp(2rem, 1rem + 3.2vw, 3.75rem);
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.number {
+  flex-shrink: 0;
+  padding-bottom: 0.45em;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.current {
+  color: var(--color-accent);
+}
+
+.slash {
+  margin-inline: 0.35em;
+  opacity: 0.5;
+}
+
+.rule {
+  display: block;
+  height: 1px;
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  background: linear-gradient(90deg, rgb(198 230 108 / 0.55), rgb(255 255 255 / 0.12) 25%, rgb(255 255 255 / 0.04));
+  --d: 120ms;
+}
+
+.body {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}

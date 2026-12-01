@@ -1,0 +1,42 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Pinned deck: each card sticks a little lower than the one before it. */
+.stacked {
+  gap: clamp(4rem, 14vh, 9rem);
+}
+
+.stacked .item {
+  position: sticky;
+  top: calc(var(--header-height) + 1.75rem + var(--i) * 0.85rem);
+}
+
+.layer {
+  position: relative;
+  transform-origin: center top;
+  border-radius: var(--radius-lg);
+  will-change: transform;
+}
+
+.stacked .layer {
+  box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.75);
+}
+
+/* Darkens cards that have been covered by later ones. */
+.shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-ink-950);
+  pointer-events: none;
+}
+
+.empty {
+  color: var(--color-text-muted);
+}

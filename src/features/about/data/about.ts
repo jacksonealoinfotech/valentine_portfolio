@@ -1,0 +1,207 @@
+import { projectPath } from '@/constants/routes'
+import type { AboutContent } from '../types'
+
+export const ABOUT: AboutContent = {
+  label: 'Reasons why You should hire Me?',
+  titleLines: ['Valentine', 'Starry Grace.'],
+  roleLines: ['UX', 'Researcher'],
+  bio: 'I design experiences grounded in research, human behavior, and real user needs. My goal is to transform insights into intuitive products that create value for both people and businesses.',
+  skills: [
+    'User Research',
+    'Interaction Design',
+    'Figma',
+    'Information architecture',
+    'Brand Design',
+    'Prototyping',
+    'Consumer Psychology',
+    'Detail Oriented',
+    'Design system',
+    'Visual Design',
+    'Grid System',
+    'Research Driven',
+    'Analytical & Intentional',
+  ],
+  stat: { value: '4+', label: 'Projects completed' },
+  groups: [
+    {
+      id: 'intern',
+      title: 'Me as an Intern',
+      description: 'A chronological journey through my professional evolution.',
+      entries: [
+        {
+          id: 'feather',
+          index: '03',
+          title: 'Feather Software',
+          role: 'Content Strategy Intern',
+          period: 'May 2025 – July 2025',
+          accent: 'grey',
+          summary:
+            'Offered a content writing internship after demonstrating strong communication, research, and critical thinking skills.',
+          bullets: [
+            'Conducted research across 50+ industry sources to improve content quality.',
+            'Analyzed user search behavior and intent to optimize SEO content.',
+            'Applied user psychology principles to improve readability.',
+            'Recognized for strong research and communication skills, leading to a content writing internship opportunity.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'craft',
+      title: 'My Craft',
+      description: 'A chronological journey through my professional evolution and research contributions.',
+      entries: [
+        {
+          id: 'dream-cups',
+          index: '01',
+          title: 'Dream Cups, Norway',
+          role: 'UX Research & Brand Strategy Consultant (Freelance)',
+          period: 'July 2025 – Present',
+          accent: 'lime',
+          bullets: [
+            '**Collaborated directly with the founder** to identify customer needs, business objectives, and market opportunities.',
+            'Conducted competitor analysis and market research **to define brand positioning.**',
+            'Identified user expectations and translated research insights into visual identity.',
+            'Recommended **social media strategies and influencer collaborations.**',
+          ],
+          metrics: [
+            { value: '+43%', label: 'Lead conversion' },
+            { value: '+30%', label: 'Engagement' },
+          ],
+          link: { label: 'Client testimonial', to: `${projectPath('dream-cups')}#brand-testimonials` },
+        },
+        {
+          id: 'mt',
+          index: '02',
+          title: 'Mother Teresa Educational Service',
+          role: 'Visual Communication Designer (Freelance)',
+          period: 'Jan 2026 – July 2026',
+          accent: 'ember',
+          bullets: [
+            'Designed weekly marketing campaigns supporting educational services.',
+            'Collaborated with stakeholders to understand communication goals.',
+            'Recommended improvements to testimonial collection and social media content.',
+          ],
+          metrics: [{ value: '+20%', label: 'Social media traffic' }],
+        },
+        {
+          id: 'aryan',
+          index: '03',
+          title: 'Aryan Dry Fruits',
+          role: 'Packaging & Brand Designer (Freelance)',
+          period: 'July 2026 • 2 Weeks',
+          accent: 'lavender',
+          skills: [
+            'Stakeholder Interviews',
+            'Requirement Discovery',
+            'Design Strategy',
+            'Packaging Design',
+            'Brand Identity',
+            'Visual Communication',
+            'Typography',
+            'Layout Design',
+            'Print Design',
+            'Feedback Iteration',
+            'Client-Centered Design',
+          ],
+          deliverables: ['Packaging Design', 'Label System', 'Brand Assets'],
+          highlight: { value: '100%', label: 'Client Satisfaction' },
+        },
+      ],
+    },
+  ],
+  research: {
+    title: 'Research Project',
+    description: 'Personal research project to test my skills on UX research and UI designing, creating brand identity.',
+    project: {
+      name: 'Localyze',
+      badge: 'AI-Powered',
+      description:
+        'AI-powered Cultural Learning & Immigration Support Platform. Designed an end-to-end product helping immigrants, students, and tourists adapt to unfamiliar cultures.',
+      activities:
+        'Research Activities: 20+ user interviews, personas, empathy maps, journey maps, competitor analysis, information architecture, user flows, heuristic evaluation, usability testing.',
+      tags: ['User interviews', 'Journey mapping', 'Usability testing'],
+    },
+  },
+  stack: {
+    title: 'The Stack',
+    subtitle: 'Validated technical capabilities & methodologies',
+    cards: [
+      {
+        eyebrow: 'Research',
+        title: 'User Research',
+        description:
+          'Expertise in qualitative methods, user interviews, journey mapping, and usability testing to uncover deep human insights.',
+        items: ['Qualitative Research', 'Heuristic Evaluation', 'Information Architecture', 'Usability Testing'],
+        tone: 'lime',
+        icon: 'research',
+      },
+      {
+        eyebrow: 'Strategy',
+        title: 'Product & Strategy',
+        description:
+          'Aligning human-centered design with business objectives through discovery and behavioral psychology.',
+        items: ['Human-centered Design', 'Product Discovery', 'Brand Strategy', 'Competitor Analysis'],
+        tone: 'ember',
+        icon: 'strategy',
+      },
+      {
+        eyebrow: 'Tools',
+        title: 'Technical Toolkit',
+        description: 'Proficient in industry-standard design tools and AI-assisted research workflows.',
+        items: ['Figma & FigJam', 'Adobe Creative Suite', 'Claude & ChatGPT', 'Notion & Jira'],
+        tone: 'lime',
+        icon: 'tools',
+      },
+    ],
+  },
+  competencies: [
+    {
+      title: 'Research',
+      items: [
+        'User Interviews',
+        'Qualitative Research',
+        'Competitor Analysis',
+        'User Personas',
+        'Journey Mapping',
+        'Affinity Mapping',
+        'Empathy Mapping',
+        'Usability Testing',
+        'Heuristic Evaluation',
+        'Information Architecture',
+        'Wireframes',
+        'Prototyping',
+        'User Flows',
+        'Research Synthesis',
+        'Insight Generation',
+        'Design Thinking',
+      ],
+    },
+    {
+      title: 'Product & Strategy',
+      items: [
+        'Human-centered Design',
+        'Product Discovery',
+        'Customer Journey Mapping',
+        'Behavioural Psychology',
+        'Opportunity Identification',
+        'Brand Strategy',
+        'Business Problem Solving',
+      ],
+    },
+  ],
+  tools: ['Figma', 'FigJam', 'Miro', 'Notion', 'Adobe Photoshop', 'Adobe Illustrator', 'ChatGPT', 'Claude', 'Gemini', 'NotebookLM', 'Perplexity'],
+  education: [
+    {
+      title: 'Bachelor of Science in Computer Science',
+      date: 'May 2025',
+      lines: ['Noorul Islam College of Arts & Science'],
+    },
+    {
+      title: 'Diploma in UI/UX Design',
+      date: 'Pursuing',
+      current: true,
+      lines: ['ALO School of Design & Technology', 'Qualitative Methodologies & UX Strategy'],
+    },
+  ],
+}

@@ -1,0 +1,71 @@
+.signature {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.18em;
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: var(--weight-regular);
+  font-size: clamp(4rem, 11vw, 12rem);
+  line-height: 1.4;
+  color: var(--color-accent);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+  /* room for script swashes so nothing is clipped */
+  padding: 0 0.12em;
+}
+
+.last {
+  transform: translateY(0.06em);
+}
+
+.ink,
+.echo {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.ink {
+  /* soft lime light around the ink */
+  text-shadow:
+    0 0 18px rgb(198 230 108 / 0.28),
+    0 0 48px rgb(198 230 108 / 0.12);
+}
+
+.echo {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+}
+
+.flourish {
+  position: absolute;
+  left: 18%;
+  right: 6%;
+  bottom: 0.22em;
+  width: 76%;
+  height: 0.28em;
+  overflow: visible;
+}
+
+.flourish path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 6px rgb(198 230 108 / 0.6));
+}
+
+@media (max-width: 639px) {
+  .signature {
+    font-size: clamp(3rem, 16.5vw, 6rem);
+    gap: 0.1em;
+  }
+}

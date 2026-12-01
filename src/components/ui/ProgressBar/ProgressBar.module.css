@@ -1,0 +1,67 @@
+.track {
+  --bar-height: 10px;
+  --inset: 3px;
+
+  position: relative;
+  height: calc(var(--bar-height) + var(--inset) * 2);
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 0.55);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.7),
+    0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+/* Clip (not scale) the fill so the shimmer never stretches. */
+.fill {
+  position: absolute;
+  inset: var(--inset);
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.55) 45%, transparent 60%) 0 0 / 220% 100% no-repeat,
+    linear-gradient(180deg, var(--color-lime-300), var(--color-accent) 65%);
+  box-shadow: 0 0 18px rgb(198 230 108 / 0.35);
+  clip-path: inset(0 calc(100% - var(--pct)) 0 0 round 999px);
+  animation: shimmer 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 160% 0, 0 0;
+  }
+  to {
+    background-position: -60% 0, 0 0;
+  }
+}
+
+/* Bright point riding the end of the fill. */
+.head {
+  position: absolute;
+  top: 50%;
+  left: clamp(calc(var(--inset) + 4px), var(--pct), calc(100% - var(--inset) - 4px));
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f6ffd9;
+  box-shadow:
+    0 0 6px 2px rgb(230 255 170 / 0.9),
+    0 0 22px 6px rgb(198 230 108 / 0.45);
+  translate: -50% -50%;
+  opacity: 0.95;
+  transition: opacity 400ms var(--ease-out-quart);
+}
+
+.headDone {
+  animation: flare 900ms var(--ease-out-expo) forwards;
+}
+
+@keyframes flare {
+  40% {
+    box-shadow:
+      0 0 10px 4px rgb(240 255 200 / 1),
+      0 0 50px 16px rgb(198 230 108 / 0.55);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: 0 0 0 0 rgb(198 230 108 / 0);
+  }
+}

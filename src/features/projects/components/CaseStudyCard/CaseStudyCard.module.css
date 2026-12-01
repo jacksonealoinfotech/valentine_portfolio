@@ -1,0 +1,313 @@
+.shell {
+  height: 100%;
+}
+
+.link {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-xl);
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* --- card: text column + media column ---------------------------------- */
+
+.card {
+  --pad: clamp(1.25rem, 2.6vw, 2rem);
+  --frame-radius: 14px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas: 'text media';
+  align-items: stretch;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  height: 100%;
+  padding: var(--pad);
+}
+
+.reversed {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas: 'media text';
+}
+
+.text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-block: clamp(0.25rem, 1vw, 0.75rem);
+}
+
+.topline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.index {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25rem;
+  height: 1.6rem;
+  padding: 0 0.55rem;
+  border: 1px solid rgb(198 230 108 / 0.3);
+  border-radius: var(--radius-pill);
+  background: rgb(198 230 108 / 0.08);
+  color: var(--color-lime-300);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  color: var(--color-text-strong);
+  font-size: clamp(1.9rem, 1.1rem + 2.4vw, 3.4rem);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  transition: color var(--duration-base) var(--ease-out-quart);
+}
+
+.link:hover .title {
+  color: var(--color-lime-300);
+}
+
+.summary {
+  max-width: 42ch;
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: clamp(0.9375rem, 0.88rem + 0.2vw, 1.0625rem);
+  line-height: 1.6;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.4em 0.85em;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.02);
+  color: var(--color-text-soft);
+  font-size: 0.625rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: auto;
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.period {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-text-strong);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.ctaIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-quart),
+    border-color var(--duration-fast) var(--ease-out-quart),
+    color var(--duration-fast) var(--ease-out-quart),
+    box-shadow var(--duration-base) var(--ease-out-expo),
+    transform var(--duration-base) var(--ease-out-expo);
+}
+
+.link:hover .ctaIcon,
+.link:focus-visible .ctaIcon {
+  border-color: transparent;
+  background: linear-gradient(180deg, var(--color-lime-300), var(--color-lime-500));
+  box-shadow: 0 10px 24px -10px rgb(189 232 82 / 0.6);
+  color: var(--color-on-lime);
+  transform: rotate(45deg);
+}
+
+/* --- media -------------------------------------------------------------- */
+
+.media {
+  grid-area: media;
+  display: grid;
+  gap: clamp(0.5rem, 1vw, 0.75rem);
+  min-width: 0;
+}
+
+.banner .frame {
+  aspect-ratio: 4 / 3;
+}
+
+.tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-self: center;
+  padding-bottom: 1.25rem;
+}
+
+.tiles .frame {
+  aspect-ratio: 3 / 4;
+}
+
+/* Stagger the collage vertically for a little rhythm. */
+.tiles .frame:nth-child(2) {
+  translate: 0 1.25rem;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  border-radius: var(--frame-radius);
+  box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.9);
+  /* closed curtain — opens from the bottom */
+  clip-path: inset(100% 0 0 0 round var(--frame-radius));
+  transition: clip-path 1300ms var(--ease-in-out);
+  transition-delay: calc(300ms + var(--i, 0) * 110ms);
+}
+
+.parallax {
+  position: absolute;
+  inset: -8% 0;
+}
+
+.zoom {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.25);
+  transition: transform 1800ms var(--ease-out-expo);
+  transition-delay: calc(300ms + var(--i, 0) * 110ms);
+}
+
+.inView .frame {
+  clip-path: inset(0 0 0 0 round var(--frame-radius));
+}
+
+.inView .zoom {
+  transform: scale(1);
+}
+
+.link:hover .inView .zoom {
+  transform: scale(1.05);
+  transition-delay: 0ms;
+}
+
+/* --- scroll-linked parallax (progressive enhancement) ------------------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(-6%);
+  }
+  to {
+    transform: translateY(6%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .zoom {
+    transition: none;
+  }
+
+  .frame {
+    clip-path: inset(0 0 0 0 round var(--frame-radius));
+  }
+
+  .zoom {
+    transform: none;
+  }
+}
+
+/* --- small screens ------------------------------------------------------ */
+
+@media (max-width: 899px) {
+  .card,
+  .reversed {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'media'
+      'text';
+  }
+
+  .banner .frame {
+    aspect-ratio: 16 / 10;
+  }
+
+  .tiles {
+    padding-bottom: 0;
+  }
+
+  .tiles .frame:nth-child(2) {
+    translate: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .tiles {
+    gap: 0.4rem;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,1 @@
+export { TestimonialsHero } from './TestimonialsHero'

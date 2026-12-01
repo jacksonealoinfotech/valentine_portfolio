@@ -1,0 +1,32 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent, var(--color-accent));
+  box-shadow: 0 0 0 0 var(--accent, var(--color-accent));
+  animation: live 2s var(--ease-out-quart) infinite;
+}
+
+@keyframes live {
+  0% {
+    box-shadow: 0 0 0 0 rgb(198 230 108 / 0.6);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 6px rgb(198 230 108 / 0);
+  }
+}

@@ -1,0 +1,134 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-splash);
+  overflow: hidden;
+  background: var(--color-bg);
+  /* edge highlight that shows as the curtain lifts */
+  box-shadow: inset 0 -1px 0 rgb(198 230 108 / 0.35);
+}
+
+/* --- ambient lighting ---------------------------------------------------- */
+
+.glow {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: min(80vw, 1000px);
+  aspect-ratio: 1.7;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(198 230 108 / 0.09), rgb(198 230 108 / 0.03) 55%, transparent);
+  filter: blur(10px);
+  animation: breathe 7s var(--ease-in-out) infinite alternate;
+  pointer-events: none;
+}
+
+.glowWarm {
+  position: absolute;
+  top: 82%;
+  left: 50%;
+  width: min(60vw, 700px);
+  aspect-ratio: 2.6;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(242 103 42 / 0.06), transparent);
+  pointer-events: none;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.7;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1.04;
+  }
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 80% at 50% 48%, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+  pointer-events: none;
+}
+
+/* Fine film grain keeps large dark areas from looking digitally flat. */
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* --- layout ------------------------------------------------------------- */
+
+.roles {
+  position: absolute;
+  top: clamp(2.5rem, 11svh, 9rem);
+  left: 50%;
+  width: min(100% - 2rem, 48rem);
+  translate: -50% 0;
+}
+
+.stage {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+}
+
+/* Monogram and signature share one grid cell so they stack centred. */
+.monogram,
+.signature {
+  grid-area: 1 / 1;
+}
+
+.signature {
+  /* script sits a touch above the monogram's optical centre, as in the brand frame */
+  translate: 0.02em -0.08em;
+}
+
+.progress {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  width: min(100% - 3rem, 36vw);
+  min-width: min(100% - 3rem, 20rem);
+  translate: -50% 0;
+}
+
+.skip {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* --- responsive ---------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .progress {
+    width: min(100% - 3rem, 28rem);
+  }
+}
+
+@media (max-width: 639px) {
+  .stage {
+    top: 46%;
+  }
+
+  .progress {
+    top: 66%;
+  }
+
+  .skip {
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+  }
+}

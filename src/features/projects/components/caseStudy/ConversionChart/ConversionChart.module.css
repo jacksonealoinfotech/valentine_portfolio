@@ -1,0 +1,171 @@
+.card {
+  margin: 0;
+  padding: 1.25rem clamp(1rem, 3vw, 2.25rem) 1.5rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #0b0c0c, #121413);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.titleLine {
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-strong);
+}
+
+.spark {
+  color: var(--color-lime-300);
+  font-size: 0.7rem;
+  letter-spacing: 0;
+}
+
+.plot {
+  position: relative;
+  height: clamp(11rem, 18vw, 13rem);
+  margin-top: var(--space-6);
+  padding-left: 2.5rem;
+}
+
+.axis {
+  position: absolute;
+  inset: 0 0 2rem 2.5rem;
+  border-left: 1px solid var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+.tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--y) * 100%);
+  border-top: 1px dashed rgb(255 255 255 / 0.07);
+}
+
+.tickLabel {
+  position: absolute;
+  right: calc(100% + 0.6rem);
+  translate: 0 -50%;
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+}
+
+.bars {
+  position: absolute;
+  inset: 0 6% 0 calc(2.5rem + 10%);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: end;
+}
+
+.barCol {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  height: 100%;
+  position: relative;
+}
+
+.bar {
+  align-self: end;
+  width: 100%;
+  height: calc(var(--h) * 100%);
+  border-radius: 3px 3px 0 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 1400ms var(--ease-out-expo);
+}
+
+.beforeBar {
+  background: linear-gradient(180deg, #e3ffa1, #c6e66c);
+  box-shadow: 0 0 30px -6px rgb(198 230 108 / 0.6);
+  transition-delay: 150ms;
+}
+
+.afterBar {
+  background: linear-gradient(180deg, #ff9a4d, #f2672a);
+  box-shadow: 0 0 30px -6px rgb(242 103 42 / 0.6);
+  transition-delay: 450ms;
+}
+
+.barLabel {
+  height: 2rem;
+  padding-top: 0.6rem;
+  color: var(--color-text-soft);
+  font-size: 0.6875rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.value {
+  position: absolute;
+  bottom: calc((100% - 2rem) * var(--h) + 2.4rem);
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out-expo) 500ms;
+}
+
+.value small {
+  font-size: 0.6em;
+}
+
+.beforeValue {
+  color: #d6ef8f;
+}
+
+.afterValue {
+  color: #ff8a3d;
+}
+
+.arrow {
+  align-self: stretch;
+  width: 100%;
+  height: calc(100% - 2rem);
+  overflow: visible;
+}
+
+.arrowPath,
+.arrowHead {
+  fill: none;
+  stroke: var(--color-highlight);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.arrowPath {
+  transition: stroke-dashoffset 1100ms var(--ease-in-out) 900ms;
+}
+
+.arrowHead {
+  transition: stroke-dashoffset 400ms var(--ease-out-expo) 1900ms;
+}
+
+/* --- active ------------------------------------------------------------- */
+.active .bar {
+  transform: scaleY(1);
+}
+
+.active .value {
+  opacity: 1;
+}
+
+.active .arrowPath,
+.active .arrowHead {
+  stroke-dashoffset: 0;
+}

@@ -1,0 +1,27 @@
+.root {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  min-height: 70svh;
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.code {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
+}
+
+.link {
+  color: var(--color-accent);
+  text-underline-offset: 4px;
+}

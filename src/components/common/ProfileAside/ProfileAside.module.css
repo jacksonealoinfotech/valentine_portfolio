@@ -1,0 +1,48 @@
+.aside {
+  text-align: right;
+}
+
+.lines {
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+.md .lines {
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.6rem);
+}
+
+.lg .lines {
+  font-size: clamp(2.25rem, 1.3rem + 3vw, 4rem);
+}
+
+.lime {
+  color: var(--color-accent);
+}
+
+.white {
+  color: #f1efea;
+}
+
+.ember {
+  color: var(--color-highlight);
+}
+
+.tagline {
+  max-width: 26rem;
+  margin: var(--space-3) 0 0 auto;
+  color: var(--color-text-soft);
+  font-size: clamp(0.95rem, 0.88rem + 0.25vw, 1.15rem);
+  font-weight: var(--weight-light);
+  line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+  .aside {
+    text-align: left;
+  }
+
+  .tagline {
+    margin-left: 0;
+  }
+}

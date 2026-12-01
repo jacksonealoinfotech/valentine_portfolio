@@ -1,0 +1,48 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) clamp(0.75rem, 1.4vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role {
+  color: var(--color-accent);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.dotSlot {
+  display: grid;
+  place-items: center;
+}
+
+.dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: box-shadow 500ms var(--ease-out-quart);
+}
+
+@media (max-width: 639px) {
+  .list {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+  }
+
+  .role {
+    font-size: clamp(0.75rem, 3.4vw, 0.9375rem);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+  }
+}

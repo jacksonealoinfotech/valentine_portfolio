@@ -1,0 +1,1 @@
+export { CompetenciesSection } from './CompetenciesSection'

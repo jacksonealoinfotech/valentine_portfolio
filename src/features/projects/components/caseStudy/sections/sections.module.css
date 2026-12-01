@@ -1,0 +1,256 @@
+/* Layouts shared by the case-study section views. */
+
+/* --- discovery ---------------------------------------------------------- */
+.discovery {
+  display: grid;
+  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.card {
+  padding: clamp(1.25rem, 2vw, 1.6rem);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  background: var(--color-panel);
+}
+
+.cardTitle {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-strong);
+  font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
+  font-weight: var(--weight-semibold);
+}
+
+/* --- list + media ------------------------------------------------------- */
+.split {
+  --media: 0.45;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--media) * 100%));
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.mediaLeft {
+  grid-template-columns: minmax(0, calc(var(--media) * 100%)) minmax(0, 1fr);
+}
+
+.mediaLeft .media {
+  order: -1;
+}
+
+.listCol {
+  padding-inline: clamp(0rem, 4vw, 4rem);
+}
+
+/* --- compare ------------------------------------------------------------ */
+.compare {
+  display: grid;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.compareRow {
+  display: grid;
+  grid-template-columns: minmax(0, 23rem) minmax(3rem, 1fr) minmax(0, 23rem);
+  align-items: center;
+}
+
+.compareMedia {
+  justify-self: center;
+  width: min(100%, 16.5rem);
+  aspect-ratio: 1.06 / 1;
+}
+
+.arrow {
+  justify-self: center;
+  box-sizing: content-box;
+  width: 1.1rem;
+  padding: 0.6rem;
+  border: 1px solid rgb(198 230 108 / 0.3);
+  border-radius: 50%;
+  background: rgb(198 230 108 / 0.06);
+  color: var(--color-lime-300);
+}
+
+.arrow svg {
+  width: 100%;
+  height: auto;
+  animation: nudge 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+.state {
+  padding: 1.15rem 1.4rem;
+  border: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.025);
+}
+
+.state:not(.after) .stateLabel {
+  color: var(--color-text-muted);
+}
+
+.state:not(.after) .stateValue {
+  color: var(--color-text-soft);
+}
+
+.after {
+  border-color: rgb(214 239 143 / 0.45);
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgb(198 230 108 / 0.1), transparent 60%),
+    rgb(255 255 255 / 0.03);
+  box-shadow: 0 0 0 0 rgb(198 230 108 / 0);
+  transition:
+    opacity 900ms var(--ease-out-expo),
+    transform 1100ms var(--ease-out-expo),
+    box-shadow 600ms var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
+}
+
+.after:hover {
+  box-shadow: 0 0 28px -6px rgb(198 230 108 / 0.45);
+}
+
+.stateLabel {
+  color: var(--color-lime-300);
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.25rem);
+}
+
+.stateValue {
+  margin-top: 0.2rem;
+  color: var(--color-text-strong);
+  font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.4rem);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.02em;
+}
+
+/* --- screens strip ------------------------------------------------------ */
+.screens {
+  display: flex;
+  gap: clamp(0.4rem, 0.6vw, 0.5rem);
+  margin-inline: clamp(-2rem, -2.5vw, 0rem);
+  padding: 0 clamp(0.5rem, 2.5vw, 2.25rem);
+  overflow-x: auto;
+  background: #181818;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.screens::-webkit-scrollbar {
+  display: none;
+}
+
+.screen {
+  --wipe-radius: 12px;
+
+  flex: 1 0 clamp(9rem, 15vw, 11rem);
+  aspect-ratio: 9 / 20.5;
+  overflow: hidden;
+  border-radius: 12px;
+  scroll-snap-align: start;
+  transition-property: opacity, transform, filter, clip-path, translate;
+}
+
+.screen:hover {
+  translate: 0 -10px;
+}
+
+/* --- metric ------------------------------------------------------------- */
+.metric {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.headline {
+  color: var(--color-lime-300);
+  font-size: clamp(2rem, 1.4rem + 1.6vw, 2.5rem);
+  font-weight: var(--weight-light);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metricText {
+  max-width: 34rem;
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.2rem);
+  font-weight: var(--weight-light);
+  line-height: 1.4;
+}
+
+/* --- testimonials ------------------------------------------------------- */
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.8vw, 1.25rem);
+}
+
+.quoteCell {
+  display: flex;
+}
+
+.quote {
+  --accent: var(--color-accent);
+
+  flex: 1;
+  padding: clamp(1.4rem, 2.6vw, 2rem);
+}
+
+.quoteMedia {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+/* --- up next ------------------------------------------------------------ */
+.nextWrap {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+/* --- conclusion --------------------------------------------------------- */
+.conclusionText {
+  max-width: 46rem;
+  color: #d7dccb;
+  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.75rem);
+  font-weight: var(--weight-light);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+
+/* --- responsive --------------------------------------------------------- */
+@media (max-width: 899px) {
+  .discovery,
+  .split,
+  .mediaLeft,
+  .metric,
+  .quotes {
+    grid-template-columns: 1fr;
+  }
+
+  .mediaLeft .media {
+    order: 0;
+  }
+
+  .listCol {
+    padding-inline: 0;
+  }
+
+  .compareRow {
+    grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr);
+  }
+
+  .state {
+    padding: 0.9rem 1rem;
+  }
+}

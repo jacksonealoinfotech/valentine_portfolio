@@ -1,0 +1,61 @@
+.name {
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgb(198 230 108 / 0.3);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, rgb(198 230 108 / 0.14), rgb(198 230 108 / 0.04));
+  box-shadow: 0 0 24px -6px rgb(198 230 108 / 0.35);
+  color: #d6ef8f;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+}
+
+.card {
+  margin-top: var(--space-6);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-radius: 16px;
+}
+
+.description {
+  max-width: 40rem;
+  color: var(--color-text-strong);
+  font-size: clamp(1rem, 0.92rem + 0.3vw, 1.15rem);
+  line-height: 1.55;
+}
+
+.activities {
+  max-width: 42rem;
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.04);
+  color: var(--color-text-strong);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

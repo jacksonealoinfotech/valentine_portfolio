@@ -1,0 +1,59 @@
+.page {
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+  overflow-x: clip;
+}
+
+.showcase {
+  margin-top: clamp(4rem, 9vw, 7.5rem);
+}
+
+.list {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- empty state ----------------------------------------------------- */
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--space-6);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg);
+  text-align: center;
+}
+
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: var(--space-2);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: rgb(198 230 108 / 0.08);
+  color: var(--color-accent);
+}
+
+.emptyTitle {
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.emptyText {
+  max-width: 26rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.next {
+  margin-top: clamp(4rem, 8vw, 6rem);
+}
