@@ -1,28 +1,54 @@
+import moreDesign1 from '@/assets/images/dreamCupPoster/trimmed/1.png'
+import moreDesign2 from '@/assets/images/dreamCupPoster/trimmed/2.png'
+import moreDesign3 from '@/assets/images/dreamCupPoster/trimmed/3.png'
+import moreDesign4 from '@/assets/images/dreamCupPoster/trimmed/4.png'
+import moreDesign5 from '@/assets/images/dreamCupPoster/trimmed/5.png'
+import moreDesign6 from '@/assets/images/dreamCupPoster/trimmed/6.png'
+import moreDesign7 from '@/assets/images/dreamCupPoster/trimmed/7.png'
+import moreDesign8 from '@/assets/images/dreamCupPoster/trimmed/8.png'
+import moreDesign9 from '@/assets/images/dreamCupPoster/trimmed/9.png'
+import moreDesign10 from '@/assets/images/dreamCupPoster/trimmed/10.png'
+import moreDesign11 from '@/assets/images/dreamCupPoster/trimmed/11.png'
+import moreDesign12 from '@/assets/images/dreamCupPoster/trimmed/12.png'
+import moreDesign13 from '@/assets/images/dreamCupPoster/trimmed/13.png'
+import moreDesign14 from '@/assets/images/dreamCupPoster/trimmed/14.png'
+import magazine1 from '@/assets/images/magazine/trimmed/1.png'
+import magazine2 from '@/assets/images/magazine/trimmed/2.png'
+import magazine3 from '@/assets/images/magazine/trimmed/3.png'
+import magazine4 from '@/assets/images/magazine/trimmed/4.png'
+import dreamCupsLime from '@/assets/images/graphicDesigns/trimmed/dreamcups.png'
+import raffaelloPoster from '@/assets/images/moredesigns/trimmed/2.png'
+import pasjonsfruktPoster from '@/assets/images/moredesigns/trimmed/3.png'
+import dubaiPoster from '@/assets/images/moredesigns/trimmed/4.png'
+import mangoBanner from '@/assets/images/moredesigns/trimmed/5.png'
+import ferreroPoster from '@/assets/images/moredesigns/trimmed/6.png'
+import jordbaerPoster from '@/assets/images/moredesigns/trimmed/7.png'
 import type { GalleryCollection } from '../types'
 
 /**
  * Gallery collection screens (/gallery/:slug). Each slug matches a showcase panel id in gallery.ts.
- * To add artwork: import the file from `@/assets/images/gallery/` and set it as `media.src`.
+ * To add artwork: import the file from `@/assets/images/graphicDesigns/` and set it as `media.src`.
  */
 const MORE_DESIGNS: GalleryCollection = {
   slug: 'more-designs',
   headingStyle: 'script',
   parallax: true,
+  layout: 'masonry',
   items: [
-    { media: { alt: 'Onam Aashamsakal festival poster', tone: 'leaf' }, ratio: '1 / 1', width: 0.56, align: 'start' },
-    { media: { alt: 'Aryan snack pouch packaging', tone: 'cream' }, ratio: '1.53 / 1', width: 0.66, align: 'end' },
-    { media: { alt: 'Restaurant menu card on a table', tone: 'cream' }, ratio: '1.25 / 1', width: 0.58, align: 'start' },
-    { media: { alt: 'The Hindu newspaper layout', tone: 'mist' }, ratio: '1 / 1', width: 0.48, align: 'end' },
-    { media: { alt: 'Estela perfume bottle and box', tone: 'mist' }, ratio: '1.33 / 1', width: 0.57, align: 'start' },
-    { media: { alt: 'Aryan mixed nuts pouch with bowls of nuts', tone: 'dark' }, ratio: '1.41 / 1', width: 0.62, align: 'end' },
-    { media: { alt: 'Golf club mark printed on a golf ball', tone: 'mist' }, ratio: '1.5 / 1', width: 0.58, align: 'start' },
-    { media: { alt: 'Mysore Sandal Soap packaging', tone: 'crimson' }, ratio: '1.52 / 1', width: 0.62, align: 'end' },
-    { media: { alt: 'Bingo chilli chips packet', tone: 'ember' }, ratio: '1 / 1', width: 0.53, align: 'start' },
-    { media: { alt: 'Toni & Guy salon offer social post', tone: 'cream' }, ratio: '1 / 1', width: 0.53, align: 'end' },
-    { media: { alt: 'Tri-fold brochure on a yellow background', tone: 'sun' }, ratio: '1.5 / 1', width: 0.58, align: 'start' },
-    { media: { alt: '“Learn UI/UX Designing” post on a phone', tone: 'leaf' }, ratio: '0.9 / 1', width: 0.37, align: 'end' },
-    { media: { alt: 'Fast-food burger promotional poster', tone: 'crimson' }, ratio: '0.71 / 1', width: 0.49, align: 'start' },
-    { media: { alt: 'Fantasy film poster artwork', tone: 'dark' }, ratio: '0.71 / 1', width: 0.52, align: 'end' },
+    { media: { src: moreDesign1, alt: 'Onam Aashamsakal festival poster' }, ratio: '1 / 1' },
+    { media: { src: moreDesign2, alt: 'Aryan premium dry fruits pouches' }, ratio: '1.55 / 1' },
+    { media: { src: moreDesign3, alt: 'Restaurant menu card on a table' }, ratio: '1.26 / 1' },
+    { media: { src: moreDesign4, alt: 'The Hindu newspaper layout' }, ratio: '1 / 1' },
+    { media: { src: moreDesign5, alt: 'Estela perfume bottle and box' }, ratio: '1.34 / 1' },
+    { media: { src: moreDesign6, alt: 'Aryan mixed nuts pouch with bowls of nuts' }, ratio: '1.42 / 1' },
+    { media: { src: moreDesign7, alt: 'Golf club mark printed on a golf ball' }, ratio: '1.52 / 1' },
+    { media: { src: moreDesign8, alt: 'Mysore Sandal Soap packaging' }, ratio: '1.54 / 1' },
+    { media: { src: moreDesign9, alt: 'Bingo chilli chips packet' }, ratio: '1 / 1' },
+    { media: { src: moreDesign10, alt: 'Toni & Guy salon offer social post' }, ratio: '1 / 1' },
+    { media: { src: moreDesign11, alt: 'iPhone 17 fold-out brochure on a yellow background' }, ratio: '1.53 / 1' },
+    { media: { src: moreDesign12, alt: '“Learn UI/UX Designing” post on a phone' }, ratio: '0.9 / 1' },
+    { media: { src: moreDesign13, alt: 'Fast-food burger promotional poster' }, ratio: '0.7 / 1' },
+    { media: { src: moreDesign14, alt: 'Fantasy film poster artwork' }, ratio: '0.7 / 1' },
   ],
 }
 
@@ -35,22 +61,22 @@ const MAGAZINE: GalleryCollection = {
     'Designed an editorial-style fashion magazine inspired by Vogue, focusing on bold typography, high-fashion imagery, refined layouts, and a premium visual aesthetic.',
   items: [
     {
-      media: { alt: 'Magazine spread: “Tales of her” and “Ana de Armas”', tone: 'crimson' },
+      media: { src: magazine1, alt: 'Magazine spread: “Tales of her” and “Ana de Armas”' },
       ratio: '1.34 / 1',
       caption: 'Designed a bold fashion cover with editorial typography, striking imagery, and a premium visual hierarchy.',
     },
     {
-      media: { alt: 'Fashion magazine cover mockup', tone: 'crimson' },
+      media: { src: magazine2, alt: 'Vogue-style fashion magazine cover mockup' },
       ratio: '1.34 / 1',
       caption: 'Introduced the magazine’s theme through minimal composition, refined typography, and strong visual storytelling.',
     },
     {
-      media: { alt: '“Holding yards of elegance” feature spread', tone: 'crimson' },
+      media: { src: magazine3, alt: '“Holding yards of elegance” feature spread' },
       ratio: '1.34 / 1',
       caption: 'Organized supporting content with a sophisticated grid system, maintaining consistency across the magazine.',
     },
     {
-      media: { alt: '“Fashion week” photography spread', tone: 'crimson' },
+      media: { src: magazine4, alt: '“Fashion week” photography spread' },
       ratio: '1.34 / 1',
       caption: 'Built a visually rich spread that blends fashion photography with expressive typography and creative composition.',
     },
@@ -60,15 +86,14 @@ const MAGAZINE: GalleryCollection = {
 const DREAM_CUPS_POSTER: GalleryCollection = {
   slug: 'dream-cups-poster',
   headingStyle: 'script',
-  parallax: true,
   items: [
-    { media: { alt: 'Dream Cups “Lime” poster on a tablet', tone: 'indigo' }, ratio: '1.37 / 1', width: 0.86, align: 'start' },
-    { media: { alt: '“Raffaello” poster on a phone held in hand', tone: 'dark' }, ratio: '1.37 / 1', width: 0.86, align: 'end' },
-    { media: { alt: '“Pasjonsfrukt” poster in sunlight', tone: 'sun' }, ratio: '3.93 / 1', span: 2 },
-    { media: { alt: '“Dubai” poster on a street billboard', tone: 'mist' }, ratio: '1.37 / 1', width: 0.86, align: 'start' },
-    { media: { alt: '“Mango” banner hanging on a building', tone: 'cream' }, ratio: '1.37 / 1', width: 0.86, align: 'end' },
-    { media: { alt: '“Ferrero Rocher” poster on an advertising column', tone: 'dark' }, ratio: '1.37 / 1', width: 0.86, align: 'start' },
-    { media: { alt: '“Jordbær” poster on a tablet', tone: 'cocoa' }, ratio: '1.37 / 1', width: 0.86, align: 'end' },
+    { media: { src: dreamCupsLime, alt: 'Dream Cups “Lime” poster on a tablet' }, ratio: '1.39 / 1', width: 0.86, align: 'start' },
+    { media: { src: raffaelloPoster, alt: '“Raffaello” poster on a phone held in hand' }, ratio: '1.39 / 1', width: 0.86, align: 'end' },
+    { media: { src: pasjonsfruktPoster, alt: '“Pasjonsfrukt” A-frame poster in sunlight' }, ratio: '4.07 / 1', span: 2 },
+    { media: { src: dubaiPoster, alt: '“Dubai” poster on a street billboard' }, ratio: '1.39 / 1', width: 0.86, align: 'start' },
+    { media: { src: mangoBanner, alt: '“Mango” banner hanging on a building' }, ratio: '1.39 / 1', width: 0.86, align: 'end' },
+    { media: { src: ferreroPoster, alt: '“Ferrero Rocher” poster on an advertising column' }, ratio: '1.39 / 1', width: 0.86, align: 'start' },
+    { media: { src: jordbaerPoster, alt: '“Jordbær” poster on a tablet' }, ratio: '1.39 / 1', width: 0.86, align: 'end' },
   ],
 }
 

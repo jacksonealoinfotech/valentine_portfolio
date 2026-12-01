@@ -1,3 +1,14 @@
+import brandTestimonial1 from '@/assets/images/dreamCups/trimmed/brandTestimonial-1.png'
+import brandTestimonial2 from '@/assets/images/dreamCups/trimmed/Brand_testiminil_2.png'
+import heroImage from '@/assets/images/dreamCups/trimmed/dream-cup.png'
+import howIDidImage from '@/assets/images/dreamCups/trimmed/howIDid.png'
+import infographicsImage from '@/assets/images/dreamCups/trimmed/infographics.png'
+import researchDiscoveryImage from '@/assets/images/dreamCups/trimmed/research_discovery.png'
+import revenueModelImage from '@/assets/images/dreamCups/trimmed/revenue_model.png'
+import whatChangedBefore from '@/assets/images/dreamCups/trimmed/whatChanged-1.png'
+import whatChangedAfter from '@/assets/images/dreamCups/trimmed/whatChanged-2.png'
+import whatIDidImage from '@/assets/images/dreamCups/trimmed/whatIDid.png'
+import whyIDidImage from '@/assets/images/dreamCups/trimmed/whyIDid.png'
 import { projectPath } from '@/constants/routes'
 import type { CaseStudy } from '../../caseStudyTypes'
 
@@ -6,7 +17,7 @@ export const dreamCups: CaseStudy = {
   eyebrow: 'UX / Brand Identity',
   titleLines: [{ text: 'Dream' }, { text: 'cups' }],
   titleSize: 'xl',
-  hero: { alt: 'Dream Cups round sign mounted on a building', tone: 'teal', style: 'framed' },
+  hero: { src: heroImage, alt: 'Dream Cups round sign mounted on a building', tone: 'teal', style: 'framed' },
   meta: [
     { label: 'Role', items: ['Brand Strategist', 'Brand Designer', 'UX Researcher'] },
     { label: 'Duration', items: ['3 weeks'] },
@@ -52,7 +63,7 @@ export const dreamCups: CaseStudy = {
       ],
       media: {
         ratio: '2.05 / 1',
-        items: [{ alt: 'Dream Cups sign on a brick wall', tone: 'mist', caption: 'Early Ideation Sketches' }],
+        items: [{ src: researchDiscoveryImage, alt: 'Dream Cups sign on a brick wall', tone: 'mist', caption: 'Early Ideation Sketches' }],
       },
     },
     {
@@ -60,7 +71,6 @@ export const dreamCups: CaseStudy = {
       id: 'what-i-did',
       title: 'What I Did',
       icon: 'check',
-      columns: 2,
       items: [
         'Built visual identity',
         'Designed logo',
@@ -73,16 +83,15 @@ export const dreamCups: CaseStudy = {
         'Competitor research',
         'User research',
       ],
-      media: { ratio: '1.77 / 1', items: [{ alt: 'Logo sketches beside a laptop on a desk', tone: 'mist' }] },
+      media: { ratio: '1.77 / 1', items: [{ src: whatIDidImage, alt: 'Logo sketches beside a laptop on a desk', tone: 'mist' }] },
       mediaSide: 'right',
-      mediaWidth: 0.36,
+      mediaWidth: 0.5,
     },
     {
       kind: 'list',
       id: 'how-i-did',
       title: 'How I Did',
       icon: 'bolt',
-      columns: 2,
       items: [
         'Interviewed target audience',
         'Studied competitors',
@@ -93,9 +102,9 @@ export const dreamCups: CaseStudy = {
         'Refined identity',
         'Applied consistent system',
       ],
-      media: { ratio: '1.67 / 1', items: [{ alt: 'Dream Cups SWOT analysis', tone: 'cream' }] },
+      media: { ratio: '1.67 / 1', items: [{ src: howIDidImage, alt: 'Dream Cups SWOT analysis', tone: 'cream' }] },
       mediaSide: 'left',
-      mediaWidth: 0.36,
+      mediaWidth: 0.5,
     },
     {
       kind: 'list',
@@ -112,7 +121,7 @@ export const dreamCups: CaseStudy = {
         'Create emotional appeal',
         'Encourage repeat purchases',
       ],
-      media: { ratio: '1.42 / 1', items: [{ alt: 'Dream Cups menu and social media mockups', tone: 'mist' }] },
+      media: { ratio: '1.42 / 1', items: [{ src: whyIDidImage, alt: 'Dream Cups menu and social media mockups', tone: 'mist' }] },
       mediaSide: 'right',
       mediaWidth: 0.5,
     },
@@ -120,8 +129,8 @@ export const dreamCups: CaseStudy = {
       kind: 'compare',
       id: 'what-changed',
       title: 'What Changed',
-      before: { alt: 'Previous Shanuka’s Dream Cups logo', tone: 'cream' },
-      after: { alt: 'New Dream Cups logo', tone: 'cream' },
+      before: { src: whatChangedBefore, alt: 'Previous Shanuka’s Dream Cups logo', tone: 'cream' },
+      after: { src: whatChangedAfter, alt: 'New Dream Cups logo', tone: 'cream' },
       rows: [
         { before: 'Generic branding', after: 'Memorable identity' },
         { before: 'Weak identity', after: 'Cohesive visuals' },
@@ -134,7 +143,7 @@ export const dreamCups: CaseStudy = {
       kind: 'banner',
       id: 'infographics-metrics',
       title: 'Infographics & Metrics',
-      media: { ratio: '2.9 / 1', items: [{ alt: 'Our market: Oslo — service area map', tone: 'blush' }] },
+      media: { ratio: '3 / 1', items: [{ src: infographicsImage, alt: 'Our market: Oslo — service area map', tone: 'blush' }] },
     },
     {
       kind: 'list',
@@ -149,9 +158,9 @@ export const dreamCups: CaseStudy = {
         'Social media sales',
         'Repeat customers',
       ],
-      media: { ratio: '1.9 / 1', items: [{ alt: 'Dream Cups revenue model infographic', tone: 'dark' }] },
+      media: { ratio: '1.9 / 1', items: [{ src: revenueModelImage, alt: 'Dream Cups revenue model infographic', tone: 'dark' }] },
       mediaSide: 'right',
-      mediaWidth: 0.55,
+      mediaWidth: 0.5,
     },
     {
       kind: 'metric',
@@ -182,8 +191,8 @@ export const dreamCups: CaseStudy = {
       media: {
         ratio: '4.4 / 1',
         items: [
-          { alt: 'Customer feedback message in Norwegian', tone: 'cream' },
-          { alt: 'Customer message thanking Dream Cups for birthday desserts', tone: 'mist' },
+          { src: brandTestimonial1, alt: 'Customer feedback message in Norwegian', tone: 'cream' },
+          { src: brandTestimonial2, alt: 'Customer message thanking Dream Cups for birthday desserts', tone: 'mist' },
         ],
       },
     },

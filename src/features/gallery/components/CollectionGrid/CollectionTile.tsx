@@ -22,13 +22,17 @@ export interface CollectionTileProps {
   parallax?: boolean
   /** 1-based number shown before the caption, when the collection is sequenced. */
   number?: number
+  /** Ignore the item's width/align and fill the column (masonry). */
+  fill?: boolean
+  /** Source position — restores reading order when masonry columns collapse on phones. */
+  order?: number
 }
 
 /**
  * One artwork: slides in from its side and the image wipes up out of a zoom. Hover lifts it and
  * shows a "View" chip; click opens the viewer. Optionally drifts with scroll for depth.
  */
-export function CollectionTile({ item, side, onOpen, parallax = false, number }: CollectionTileProps) {
+export function CollectionTile({ item, side, onOpen, parallax = false, number, fill = false, order }: CollectionTileProps) {
   const { ref, revealed } = useReveal<HTMLLIElement>(0.15)
   const reducedMotion = usePrefersReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
@@ -40,12 +44,12 @@ export function CollectionTile({ item, side, onOpen, parallax = false, number }:
     <m.li
       ref={ref}
       className={cn(styles.cell, item.span === 2 && styles.full, revealed && 'is-revealed')}
-      style={{ justifyContent: ALIGN[item.align ?? 'center'], y }}
+      style={{ justifyContent: ALIGN[item.align ?? 'center'], y, order }}
     >
       <figure
         className={styles.tile}
         data-reveal={direction}
-        style={{ width: item.width ? `${item.width * 100}%` : undefined } as CSSProperties}
+        style={{ width: !fill && item.width ? `${item.width * 100}%` : undefined } as CSSProperties}
       >
         <button
           type="button"

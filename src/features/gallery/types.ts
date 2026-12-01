@@ -39,6 +39,11 @@ export interface GalleryCollection {
   description?: string
   /** Columns drift at different speeds while scrolling (for scattered layouts). */
   parallax?: boolean
+  /**
+   * `pairs` (default): two-column rows, items can span both columns.
+   * `masonry`: two balanced full-width columns — best for mixed portrait/landscape work.
+   */
+  layout?: 'pairs' | 'masonry'
   /** Number the captions "01", "02"… (for sequenced work like a magazine). */
   numbered?: boolean
   items: CollectionItem[]

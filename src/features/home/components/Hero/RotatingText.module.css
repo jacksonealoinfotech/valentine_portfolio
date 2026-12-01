@@ -1,0 +1,27 @@
+.root {
+  display: grid;
+}
+
+/* Every phrase occupies the same cell; the invisible ones reserve the space. */
+.sizer,
+.window {
+  grid-area: 1 / 1;
+}
+
+.sizer {
+  visibility: hidden;
+}
+
+/* Clips vertically so phrases appear to rise out of the line; generous side
+   insets keep the italic overhang and glow from being cut off. */
+.window {
+  display: grid;
+  align-items: end;
+  clip-path: inset(-0.15em -1em -0.25em -1em);
+}
+
+.item {
+  grid-area: 1 / 1;
+  display: block;
+  will-change: transform, opacity, filter;
+}

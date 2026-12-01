@@ -34,6 +34,7 @@ export default function GalleryCollectionPage() {
           label="Artwork"
           parallax={collection.parallax}
           numbered={collection.numbered}
+          layout={collection.layout}
         />
 
         {next && (

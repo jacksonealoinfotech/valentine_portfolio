@@ -1,4 +1,10 @@
 import { projectPath, ROUTES } from '@/constants/routes'
+import dreamCupsCover from '@/assets/images/projects/cover/dreamcups.png'
+import helloCover from '@/assets/images/projects/cover/hello.png'
+import mtConsultancyCover from '@/assets/images/projects/cover/mt_consultancy.png'
+import graphicsTile1 from '@/assets/images/projects/graphic_design/tile_1.png'
+import graphicsTile2 from '@/assets/images/projects/graphic_design/tile_2.png'
+import graphicsTile3 from '@/assets/images/projects/graphic_design/tile_3.png'
 import type { Project } from '../types'
 
 /**
@@ -18,7 +24,7 @@ export const PROJECTS: Project[] = [
     tags: ['Branding', 'Brand Research', 'UI/UX Research'],
     caseStudy: {
       label: '2025 · Branding',
-      media: [{ alt: 'Dream Cups brand collage — packaging, typography and colour exploration', tone: 'cream' }],
+      media: [{ src: dreamCupsCover, alt: 'Dream Cups brand collage — packaging, typography and colour exploration', tone: 'cream' }],
     },
   },
   {
@@ -29,7 +35,7 @@ export const PROJECTS: Project[] = [
     tags: ['UX Researcher', 'Personal Projects', 'UI Design', 'Information Architecture', 'Branding'],
     caseStudy: {
       label: '3 Months · UI Design',
-      media: [{ alt: 'Hello app on a phone held against an orange backdrop', tone: 'ember' }],
+      media: [{ src: helloCover, alt: 'Hello app on a phone held against an orange backdrop', tone: 'ember' }],
     },
   },
   {
@@ -40,7 +46,7 @@ export const PROJECTS: Project[] = [
     tags: ['Visual Arts', 'Typography'],
     caseStudy: {
       label: 'Client Project · 2 Weeks',
-      media: [{ alt: 'Mother Teresa Educational Services logo', tone: 'dark' }],
+      media: [{ src: mtConsultancyCover, alt: 'Mother Teresa Educational Services logo', tone: 'dark' }],
     },
   },
   {
@@ -52,9 +58,9 @@ export const PROJECTS: Project[] = [
     caseStudy: {
       summary: 'Visual experiments in typography, focusing on Kinetic Logic and high-speed motion in static layouts.',
       media: [
-        { alt: 'Editorial magazine spread', tone: 'cream' },
-        { alt: 'Onam festival poster', tone: 'leaf' },
-        { alt: 'Dream Cups Raffaello promotion on a phone', tone: 'ember' },
+        { src: graphicsTile1, alt: 'Editorial magazine spread', tone: 'cream' },
+        { src: graphicsTile2, alt: 'Onam festival poster', tone: 'leaf' },
+        { src: graphicsTile3, alt: 'Dream Cups Raffaello promotion on a phone', tone: 'ember' },
       ],
     },
   },

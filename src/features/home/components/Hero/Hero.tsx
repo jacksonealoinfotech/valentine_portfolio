@@ -15,8 +15,10 @@ import { SITE } from '@/constants/site'
 import { useIntro } from '@/contexts'
 import { PROJECTS } from '@/features/projects'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { HERO_TRAITS } from '../../constants'
 import { fadeUp, lineRise, stagger } from '../../motion'
 import styles from './Hero.module.css'
+import { RotatingText } from './RotatingText'
 
 const underline = {
   hidden: { scaleX: 0 },
@@ -107,7 +109,7 @@ export function Hero() {
           </m.h1>
 
           <m.p className={styles.tagline} variants={fadeUp}>
-            Detail Oriented
+            <RotatingText items={HERO_TRAITS} active={isIntroComplete} />
           </m.p>
         </div>
 

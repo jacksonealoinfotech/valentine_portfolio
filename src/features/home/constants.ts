@@ -12,6 +12,20 @@ export const FEATURED_WORK: ProjectListItem[] = [
   },
 ]
 
+/** Phrases that cycle under the hero headline, in order. */
+export const HERO_TRAITS = [
+  'Detail Oriented',
+  'Brand Aware',
+  'Research Driven',
+  'Problem Framing & Solving',
+  'Strategy Minded',
+  'Critical Thinking',
+  'Business Centric',
+  'Consumer Psychology',
+  'User Centric',
+  'Analytical & Intentional',
+] as const
+
 /** Home copy — edit here, not in components. */
 export const HOME_COPY = {
   work: {

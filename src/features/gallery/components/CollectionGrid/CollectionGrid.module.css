@@ -174,3 +174,61 @@
     padding-block: 0;
   }
 }
+
+/* --- masonry ------------------------------------------------------------ */
+/* Two balanced columns; every tile is full column width so pieces read at a consistent size. */
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.column {
+  min-width: 0;
+}
+
+.columnList {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Masonry columns drift with scroll, so they only need a little breathing room. */
+.masonry.drifting {
+  row-gap: 0;
+  padding-block: 2rem 5rem;
+}
+
+/* Phones: one column, back in source order (each tile carries `order`). */
+@media (max-width: 639px) {
+  .masonry {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .column,
+  .columnList {
+    display: contents;
+  }
+
+  .masonry.drifting {
+    row-gap: 1.25rem;
+    padding-block: 0;
+  }
+}
+
+/* One column on phones: neighbours sit directly above each other, so scroll drift would make them
+   collide. The drift is an inline transform from Motion, hence !important. */
+@media (max-width: 639px) {
+  .drifting .cell {
+    transform: none !important;
+  }
+}

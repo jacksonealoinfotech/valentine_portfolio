@@ -41,7 +41,7 @@
 }
 
 .listCol {
-  padding-inline: clamp(0rem, 4vw, 4rem);
+  padding-inline: clamp(0rem, 2vw, 2rem);
 }
 
 /* --- compare ------------------------------------------------------------ */
