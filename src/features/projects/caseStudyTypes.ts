@@ -9,6 +9,16 @@ export interface MediaGroup {
   ratio: string
   /** Relative column widths when there are several items, e.g. [5, 1]. */
   spans?: number[]
+  /**
+   * Show the items as a swipeable carousel (one at a time) instead of side by side,
+   * advancing automatically every `autoplay` milliseconds.
+   */
+  autoplay?: number
+  /**
+   * Carousel only. `contain` shows each image whole (over a blurred copy of itself)
+   * instead of cropping it to the frame. Default `cover`.
+   */
+  fit?: 'cover' | 'contain'
 }
 
 interface SectionBase {
@@ -53,6 +63,16 @@ export interface ScreensSection extends SectionBase {
   screens: ProjectMedia[]
 }
 
+/** A looping strip of posters, several visible at once, that slides along on its own. */
+export interface GallerySection extends SectionBase {
+  kind: 'gallery'
+  items: ProjectMedia[]
+  /** Aspect ratio of each card, e.g. "4 / 5". */
+  ratio: string
+  /** Milliseconds between moves. Default 3000. */
+  autoplay?: number
+}
+
 export interface MetricSection extends SectionBase {
   kind: 'metric'
   chartTitle: string
@@ -74,6 +94,7 @@ export type CaseStudySection =
   | CompareSection
   | BannerSection
   | ScreensSection
+  | GallerySection
   | MetricSection
   | TestimonialsSection
 

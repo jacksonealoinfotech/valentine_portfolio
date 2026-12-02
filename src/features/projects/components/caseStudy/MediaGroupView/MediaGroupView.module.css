@@ -45,3 +45,318 @@
   font-size: var(--text-xs);
   letter-spacing: 0.02em;
 }
+
+/* --- carousel ------------------------------------------------------------ */
+.carousel {
+  --wipe: 1100ms;
+
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  outline: none;
+}
+
+.stage:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.slideInner {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.slideInner img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* fit: contain — whole image over a blurred, darkened copy of itself. */
+.slideContain {
+  position: relative;
+  background: var(--color-ink-800, #1a1a1a);
+}
+
+.slideContain > :not(.backdrop) {
+  position: relative;
+  object-fit: contain;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) brightness(0.45) saturate(1.2);
+  transform: scale(1.2);
+}
+
+.slideCaption {
+  position: absolute;
+  top: clamp(0.75rem, 1.5vw, 1rem);
+  right: clamp(0.75rem, 1.5vw, 1rem);
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  border-radius: 2px;
+  background: rgb(18 18 18 / 0.88);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+}
+
+/* Incoming slide: clip-path wipe in the travel direction + slow Ken Burns zoom. */
+.slideActive {
+  z-index: 2;
+  visibility: visible;
+  animation: carousel-wipe-next var(--wipe) var(--ease-in-out) both;
+}
+
+[data-dir='prev'] .slideActive {
+  animation-name: carousel-wipe-prev;
+}
+
+.slideActive .slideInner {
+  animation: carousel-kenburns calc(var(--interval) + var(--wipe)) cubic-bezier(0.33, 0, 0.2, 1) both;
+}
+
+/* Outgoing slide: stays underneath, drifts away and dims (parallax). */
+.slideLeaving {
+  z-index: 1;
+  visibility: visible;
+}
+
+.slideLeaving .slideInner {
+  animation: carousel-leave-next var(--wipe) var(--ease-in-out) both;
+}
+
+[data-dir='prev'] .slideLeaving .slideInner {
+  animation-name: carousel-leave-prev;
+}
+
+@keyframes carousel-wipe-next {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes carousel-wipe-prev {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes carousel-kenburns {
+  from {
+    transform: scale(1.14) translateX(1.5%);
+  }
+  to {
+    transform: scale(1) translateX(0);
+  }
+}
+
+@keyframes carousel-leave-next {
+  from {
+    transform: translateX(0);
+    filter: brightness(1);
+  }
+  to {
+    transform: translateX(-18%);
+    filter: brightness(0.35);
+  }
+}
+
+@keyframes carousel-leave-prev {
+  from {
+    transform: translateX(0);
+    filter: brightness(1);
+  }
+  to {
+    transform: translateX(18%);
+    filter: brightness(0.35);
+  }
+}
+
+/* Soft gradient so the counter and arrows stay legible on light images. */
+.shade {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  height: 35%;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.counter {
+  position: absolute;
+  bottom: clamp(0.75rem, 1.5vw, 1rem);
+  left: clamp(0.75rem, 1.5vw, 1rem);
+  z-index: 4;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(18 18 18 / 0.7);
+  backdrop-filter: blur(8px);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.counterCurrent {
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.counterTotal {
+  opacity: 0.6;
+}
+
+.arrows {
+  position: absolute;
+  right: clamp(0.75rem, 1.5vw, 1rem);
+  bottom: clamp(0.75rem, 1.5vw, 1rem);
+  z-index: 4;
+  display: flex;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 400ms ease,
+    transform 500ms var(--ease-out-expo);
+}
+
+.arrow {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  background: rgb(18 18 18 / 0.7);
+  backdrop-filter: blur(8px);
+  color: var(--color-text-strong);
+  cursor: pointer;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    transform 250ms var(--ease-out-expo);
+}
+
+.arrow:hover {
+  background: var(--color-accent);
+  color: #121212;
+  transform: scale(1.08);
+}
+
+.carousel:hover .arrows,
+.stage:focus-within .arrows {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.carousel:hover .shade,
+.stage:focus-within .shade {
+  opacity: 1;
+}
+
+/* Touch screens have no hover: keep the arrows visible. */
+@media (hover: none) {
+  .arrows,
+  .shade {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- progress dots --- */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.22);
+  cursor: pointer;
+  transition:
+    width 600ms var(--ease-out-expo),
+    background-color 300ms ease;
+}
+
+.dot:hover {
+  background: rgb(255 255 255 / 0.45);
+}
+
+.dotActive {
+  width: 2.5rem;
+  background: rgb(255 255 255 / 0.18);
+}
+
+.dotFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transform-origin: left center;
+}
+
+.dotFillRunning {
+  transform: scaleX(0);
+  animation: carousel-progress var(--interval) linear forwards;
+}
+
+[data-paused] .dotFillRunning {
+  animation-play-state: paused;
+}
+
+@keyframes carousel-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideActive,
+  .slideActive .slideInner,
+  .slideLeaving .slideInner {
+    animation: none;
+  }
+
+  .slideLeaving {
+    visibility: hidden;
+  }
+}

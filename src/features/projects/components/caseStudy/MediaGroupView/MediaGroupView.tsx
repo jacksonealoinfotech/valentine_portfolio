@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { Media } from '@/components/ui'
 import { cn } from '@/utils/cn'
 import type { MediaGroup } from '../../../caseStudyTypes'
+import { MediaCarousel } from './MediaCarousel'
 import styles from './MediaGroupView.module.css'
 
 export interface MediaGroupViewProps {
@@ -13,6 +14,10 @@ export interface MediaGroupViewProps {
 
 /** One or more images (or placeholders) that wipe open on reveal and zoom gently on hover. */
 export function MediaGroupView({ group, delay = 250, className }: MediaGroupViewProps) {
+  if (group.autoplay && group.items.length > 1) {
+    return <MediaCarousel group={group} delay={delay} className={className} />
+  }
+
   const spans = group.spans ?? group.items.map(() => 1)
 
   return (

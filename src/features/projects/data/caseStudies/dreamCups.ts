@@ -3,14 +3,43 @@ import brandTestimonial2 from '@/assets/images/dreamCups/trimmed/Brand_testimini
 import heroImage from '@/assets/images/dreamCups/trimmed/dream-cup.png'
 import howIDidImage from '@/assets/images/dreamCups/trimmed/howIDid.png'
 import infographicsImage from '@/assets/images/dreamCups/trimmed/infographics.png'
-import researchDiscoveryImage from '@/assets/images/dreamCups/trimmed/research_discovery.png'
 import revenueModelImage from '@/assets/images/dreamCups/trimmed/revenue_model.png'
 import whatChangedBefore from '@/assets/images/dreamCups/trimmed/whatChanged-1.png'
 import whatChangedAfter from '@/assets/images/dreamCups/trimmed/whatChanged-2.png'
-import whatIDidImage from '@/assets/images/dreamCups/trimmed/whatIDid.png'
-import whyIDidImage from '@/assets/images/dreamCups/trimmed/whyIDid.png'
+import researchDiscovery1 from '@/assets/images/dreamCups/research and discovery/1.png'
+import researchDiscovery2 from '@/assets/images/dreamCups/research and discovery/2.png'
+import researchDiscovery3 from '@/assets/images/dreamCups/research and discovery/3.png'
+import researchDiscovery4 from '@/assets/images/dreamCups/research and discovery/4.png'
+import whatIDid1 from '@/assets/images/dreamCups/what i did/1.png'
+import whatIDid2 from '@/assets/images/dreamCups/what i did/2.png'
+import whyIDid1 from '@/assets/images/dreamCups/why i did/1.png'
+import whyIDid2 from '@/assets/images/dreamCups/why i did/2.png'
+import whyIDid3 from '@/assets/images/dreamCups/why i did/3.png'
+import whyIDid4 from '@/assets/images/dreamCups/why i did/4.png'
+import whyIDid5 from '@/assets/images/dreamCups/why i did/5.png'
+import whyIDid6 from '@/assets/images/dreamCups/why i did/6.png'
+import posterKinder from '@/assets/images/dreamCups/carosel/Kinder 2.png'
+import posterLime from '@/assets/images/dreamCups/carosel/Lime 2.png'
+import posterOreo from '@/assets/images/dreamCups/carosel/Oreo-1 2.png'
+import posterDubai from '@/assets/images/dreamCups/carosel/dubai 2.png'
+import posterAll from '@/assets/images/dreamCups/carosel/all 2.png'
+import poster1 from '@/assets/images/dreamCups/carosel/poster 23234.png'
+import poster2 from '@/assets/images/dreamCups/carosel/poster2 3234.png'
+import poster3 from '@/assets/images/dreamCups/carosel/poster 3 2.png'
+import mockupStrawberry from '@/assets/images/dreamCups/new/Free_iPad_Mockup_2 2.png'
+import mockupLime from '@/assets/images/dreamCups/new/Free_iPad_Mockup_4 2.png'
 import { projectPath } from '@/constants/routes'
-import type { CaseStudy } from '../../caseStudyTypes'
+import type { CaseStudy, MediaGroup } from '../../caseStudyTypes'
+
+/** Time each image stays on screen in the auto-scrolling carousels. */
+const SLIDE_INTERVAL = 3000
+
+const carousel = (ratio: string, label: string, images: string[], fit?: MediaGroup['fit']): MediaGroup => ({
+  ratio,
+  fit,
+  autoplay: SLIDE_INTERVAL,
+  items: images.map((src, i) => ({ src, alt: `${label} ${i + 1}`, tone: 'mist' })),
+})
 
 export const dreamCups: CaseStudy = {
   slug: 'dream-cups',
@@ -61,10 +90,12 @@ export const dreamCups: CaseStudy = {
         'No emotional positioning',
         'Missing brand personality',
       ],
-      media: {
-        ratio: '2.05 / 1',
-        items: [{ src: researchDiscoveryImage, alt: 'Dream Cups sign on a brick wall', tone: 'mist', caption: 'Early Ideation Sketches' }],
-      },
+      media: carousel('1.8 / 1', 'Dream Cups: research and discovery', [
+        researchDiscovery1,
+        researchDiscovery2,
+        researchDiscovery3,
+        researchDiscovery4,
+      ]),
     },
     {
       kind: 'list',
@@ -83,7 +114,7 @@ export const dreamCups: CaseStudy = {
         'Competitor research',
         'User research',
       ],
-      media: { ratio: '1.77 / 1', items: [{ src: whatIDidImage, alt: 'Logo sketches beside a laptop on a desk', tone: 'mist' }] },
+      media: carousel('1.6 / 1', 'Dream Cups: what I did', [whatIDid1, whatIDid2]),
       mediaSide: 'right',
       mediaWidth: 0.5,
     },
@@ -121,7 +152,12 @@ export const dreamCups: CaseStudy = {
         'Create emotional appeal',
         'Encourage repeat purchases',
       ],
-      media: { ratio: '1.42 / 1', items: [{ src: whyIDidImage, alt: 'Dream Cups menu and social media mockups', tone: 'mist' }] },
+      media: carousel(
+        '1.42 / 1',
+        'Dream Cups: why I did',
+        [whyIDid1, whyIDid2, whyIDid3, whyIDid4, whyIDid5, whyIDid6],
+        'contain',
+      ),
       mediaSide: 'right',
       mediaWidth: 0.5,
     },
@@ -137,6 +173,23 @@ export const dreamCups: CaseStudy = {
         { before: 'Inconsistent visuals', after: 'Defined positioning' },
         { before: 'Low recognition', after: 'Stronger trust' },
         { before: 'No positioning', after: 'Premium perception' },
+      ],
+    },
+    {
+      kind: 'gallery',
+      id: 'poster-designs',
+      title: 'Poster Designs',
+      ratio: '4 / 5',
+      autoplay: SLIDE_INTERVAL,
+      items: [
+        { src: posterKinder, alt: 'Kinder dessert poster', tone: 'cream' },
+        { src: posterLime, alt: 'Lime dessert poster', tone: 'cream' },
+        { src: posterOreo, alt: 'Oreo dessert poster', tone: 'cream' },
+        { src: posterDubai, alt: 'Dubai chocolate dessert poster', tone: 'cream' },
+        { src: posterAll, alt: 'Dream Cups full range poster', tone: 'cream' },
+        { src: poster1, alt: 'Dream Cups poster 1', tone: 'cream' },
+        { src: poster2, alt: 'Dream Cups poster 2', tone: 'cream' },
+        { src: poster3, alt: 'Dream Cups poster 3', tone: 'cream' },
       ],
     },
     {
@@ -161,6 +214,18 @@ export const dreamCups: CaseStudy = {
       media: { ratio: '1.9 / 1', items: [{ src: revenueModelImage, alt: 'Dream Cups revenue model infographic', tone: 'dark' }] },
       mediaSide: 'right',
       mediaWidth: 0.5,
+    },
+    {
+      kind: 'banner',
+      id: 'digital-mockups',
+      title: 'Digital Mockups',
+      media: {
+        ratio: '2.7 / 1',
+        items: [
+          { src: mockupStrawberry, alt: 'iPad mockup of the Dream Cups Jordbær (strawberry) dessert cup poster', tone: 'cocoa' },
+          { src: mockupLime, alt: 'iPad mockup of the Dream Cups Lime dessert cup poster', tone: 'indigo' },
+        ],
+      },
     },
     {
       kind: 'metric',

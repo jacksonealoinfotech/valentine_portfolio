@@ -2,6 +2,7 @@ import type { CaseStudySection } from '../../../caseStudyTypes'
 import { BannerView } from './BannerView'
 import { CompareView } from './CompareView'
 import { DiscoveryView } from './DiscoveryView'
+import { GalleryView } from './GalleryView'
 import { ListView } from './ListView'
 import { MetricView } from './MetricView'
 import { ScreensView } from './ScreensView'
@@ -20,6 +21,8 @@ export function SectionRenderer({ section }: { section: CaseStudySection }) {
       return <BannerView section={section} />
     case 'screens':
       return <ScreensView section={section} />
+    case 'gallery':
+      return <GalleryView section={section} />
     case 'metric':
       return <MetricView section={section} />
     case 'testimonials':

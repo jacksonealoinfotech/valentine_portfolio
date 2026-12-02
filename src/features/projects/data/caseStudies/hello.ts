@@ -1,20 +1,50 @@
 import heroImage from '@/assets/images/hello/trimmed/hello.png'
 import designChallengeImage from '@/assets/images/hello/trimmed/design_challenge.png'
 import researchGoalsImage from '@/assets/images/hello/trimmed/research_goals.png'
-import whatIDidImage from '@/assets/images/hello/trimmed/whatIDid.png'
-import howIDidImage from '@/assets/images/hello/trimmed/howIdid.png'
-import whyIDidImage from '@/assets/images/hello/trimmed/whyIDid.png'
-import researchMethodsImage from '@/assets/images/hello/trimmed/reasearchMethods.png'
+import howIDid1 from '@/assets/images/hello/how i did/1.png'
+import howIDid2 from '@/assets/images/hello/how i did/2.png'
+import howIDid3 from '@/assets/images/hello/how i did/3.png'
+import howIDid4 from '@/assets/images/hello/how i did/4.png'
+import howIDid5 from '@/assets/images/hello/how i did/5.png'
+import howIDid6 from '@/assets/images/hello/how i did/6.png'
 import revenueModelImage from '@/assets/images/hello/trimmed/revenueModel.png'
-import successCriteriaImage from '@/assets/images/hello/trimmed/success_criteria.png'
 import interface1 from '@/assets/images/hello/interface1.png'
 import interface2 from '@/assets/images/hello/interface2.png'
 import interface3 from '@/assets/images/hello/interface3.png'
 import interface4 from '@/assets/images/hello/interface4.png'
 import interface5 from '@/assets/images/hello/interface5.png'
 import interface6 from '@/assets/images/hello/interface6.png'
+import whatIDid1 from '@/assets/images/hello/what i did/1.png'
+import whatIDid2 from '@/assets/images/hello/what i did/2.png'
+import whatIDid3 from '@/assets/images/hello/what i did/3.png'
+import whatIDid4 from '@/assets/images/hello/what i did/4.png'
+import whyIDid1 from '@/assets/images/hello/why i did/1.png'
+import whyIDid2 from '@/assets/images/hello/why i did/2.png'
+import whyIDid3 from '@/assets/images/hello/why i did/3.png'
+import whyIDid4 from '@/assets/images/hello/why i did/4.png'
+import researchMethods1 from '@/assets/images/hello/reasearch Methods/1.png'
+import researchMethods2 from '@/assets/images/hello/reasearch Methods/2.png'
+import researchMethods3 from '@/assets/images/hello/reasearch Methods/3.png'
+import researchMethods4 from '@/assets/images/hello/reasearch Methods/4.png'
+import researchMethods5 from '@/assets/images/hello/reasearch Methods/5.png'
+import successCriteria1 from '@/assets/images/hello/success criteria/1.png'
+import successCriteria2 from '@/assets/images/hello/success criteria/2.png'
+import successCriteria3 from '@/assets/images/hello/success criteria/3.png'
+import successCriteria4 from '@/assets/images/hello/success criteria/4.png'
+import successCriteria5 from '@/assets/images/hello/success criteria/5.png'
+import successCriteria6 from '@/assets/images/hello/success criteria/6.png'
+import successCriteria7 from '@/assets/images/hello/success criteria/7.png'
 import { projectPath } from '@/constants/routes'
-import type { CaseStudy } from '../../caseStudyTypes'
+import type { CaseStudy, MediaGroup } from '../../caseStudyTypes'
+
+/** Time each image stays on screen in the auto-scrolling carousels. */
+const SLIDE_INTERVAL = 3000
+
+const carousel = (ratio: string, label: string, images: string[]): MediaGroup => ({
+  ratio,
+  autoplay: SLIDE_INTERVAL,
+  items: images.map((src, i) => ({ src, alt: `${label} ${i + 1}`, tone: 'teal' })),
+})
 
 export const hello: CaseStudy = {
   slug: 'hello',
@@ -102,7 +132,7 @@ export const hello: CaseStudy = {
         'Created interface system',
         'Built interactive prototype',
       ],
-      media: { ratio: '1.69 / 1', items: [{ src: whatIDidImage, alt: 'Information architecture diagram' }] },
+      media: carousel('1.65 / 1', 'Hello: what I did', [whatIDid1, whatIDid2, whatIDid3, whatIDid4]),
       mediaSide: 'right',
       mediaWidth: 0.5,
     },
@@ -118,10 +148,7 @@ export const hello: CaseStudy = {
         'Wireframing iterations',
         'High-fidelity UI design',
       ],
-      media: {
-        ratio: '1.79 / 1',
-        items: [{ src: howIDidImage, alt: 'Hand holding a phone showing a “Quick heads up” visa expiry alert in the Hello app' }],
-      },
+      media: carousel('1.5 / 1', 'Hello: how I did', [howIDid1, howIDid2, howIDid3, howIDid4, howIDid5, howIDid6]),
       mediaSide: 'left',
       mediaWidth: 0.5,
     },
@@ -137,7 +164,7 @@ export const hello: CaseStudy = {
         'Build stronger portfolio',
         'Explore product thinking',
       ],
-      media: { ratio: '1.72 / 1', items: [{ src: whyIDidImage, alt: 'Laptop showing “Let’s Bridge the Cultural gap”' }] },
+      media: carousel('1.5 / 1', 'Hello: why I did', [whyIDid1, whyIDid2, whyIDid3, whyIDid4]),
       mediaSide: 'right',
       mediaWidth: 0.5,
     },
@@ -160,10 +187,13 @@ export const hello: CaseStudy = {
       title: 'Research Methods',
       icon: 'check',
       items: ['Secondary Research', 'Competitor Analysis', 'User Interviews', 'Affinity Mapping', 'Journey Mapping'],
-      media: {
-        ratio: '1.71 / 1',
-        items: [{ src: researchMethodsImage, alt: 'Hello app icon on a phone beside a speaker' }],
-      },
+      media: carousel('1.5 / 1', 'Hello: research methods', [
+        researchMethods1,
+        researchMethods2,
+        researchMethods3,
+        researchMethods4,
+        researchMethods5,
+      ]),
       mediaSide: 'right',
       mediaWidth: 0.5,
     },
@@ -189,7 +219,15 @@ export const hello: CaseStudy = {
       title: 'Success Criteria',
       icon: 'alert',
       items: ['Faster onboarding', 'Easier navigation', 'Reduced confusion', 'Higher usability', 'Positive prototype feedback'],
-      media: { ratio: '1.44 / 1', items: [{ src: successCriteriaImage, alt: 'Research synthesis board with sticky notes' }] },
+      media: carousel('1.41 / 1', 'Hello: success criteria', [
+        successCriteria1,
+        successCriteria2,
+        successCriteria3,
+        successCriteria4,
+        successCriteria5,
+        successCriteria6,
+        successCriteria7,
+      ]),
       mediaSide: 'right',
       mediaWidth: 0.5,
     },

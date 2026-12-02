@@ -1,10 +1,38 @@
 import heroLogo from '@/assets/images/mtCounsultancy/trimmed/mt_consultancy.png'
-import whatIDidImage from '@/assets/images/mtCounsultancy/trimmed/whatIDid.png'
-import howIDidImage from '@/assets/images/mtCounsultancy/trimmed/howIDid.png'
-import whyIDidImage from '@/assets/images/mtCounsultancy/trimmed/whyIDid.png'
+import whatIDid1 from '@/assets/images/mtCounsultancy/what i did/1.png'
+import whatIDid2 from '@/assets/images/mtCounsultancy/what i did/2.png'
+import whatIDid3 from '@/assets/images/mtCounsultancy/what i did/3.png'
+import whatIDid4 from '@/assets/images/mtCounsultancy/what i did/4.png'
+import whatIDid5 from '@/assets/images/mtCounsultancy/what i did/5.png'
+import howIDid1 from '@/assets/images/mtCounsultancy/how i did/1.png'
+import howIDid2 from '@/assets/images/mtCounsultancy/how i did/2.png'
+import howIDid3 from '@/assets/images/mtCounsultancy/how i did/3.png'
+import howIDid4 from '@/assets/images/mtCounsultancy/how i did/4.png'
+import howIDid5 from '@/assets/images/mtCounsultancy/how i did/5.png'
 import researchProcessImage from '@/assets/images/mtCounsultancy/trimmed/researchProcgressProcess.png'
 import { ROUTES } from '@/constants/routes'
-import type { CaseStudy } from '../../caseStudyTypes'
+import type { CaseStudy, MediaGroup } from '../../caseStudyTypes'
+
+/** Time each image stays on screen in the auto-scrolling carousels. */
+const SLIDE_INTERVAL = 3000
+
+const whatIDidMedia: MediaGroup = {
+  ratio: '3 / 4',
+  autoplay: SLIDE_INTERVAL,
+  items: [whatIDid1, whatIDid2, whatIDid3, whatIDid4, whatIDid5].map((src, i) => ({
+    src,
+    alt: `MT Consultancy poster design ${i + 1}`,
+  })),
+}
+
+const howIDidMedia: MediaGroup = {
+  ratio: '3 / 4',
+  autoplay: SLIDE_INTERVAL,
+  items: [howIDid1, howIDid2, howIDid3, howIDid4, howIDid5].map((src, i) => ({
+    src,
+    alt: `MT Consultancy design process ${i + 1}`,
+  })),
+}
 
 export const mtEducational: CaseStudy = {
   slug: 'mt-educational-consultation',
@@ -31,7 +59,7 @@ export const mtEducational: CaseStudy = {
       title: 'What I Did',
       icon: 'check',
       items: ['Guided brand visuals', 'Designed promotional posters', 'Improved information hierarchy', 'Refined layouts and messaging'],
-      media: { ratio: '3 / 4', items: [{ src: whatIDidImage, alt: 'B.Sc Nursing admission poster on a street billboard' }] },
+      media: whatIDidMedia,
       mediaSide: 'right',
       mediaWidth: 0.36,
     },
@@ -47,7 +75,7 @@ export const mtEducational: CaseStudy = {
         'Iterated designs with feedback',
         'Established visual direction',
       ],
-      media: { ratio: '3 / 4', items: [{ src: howIDidImage, alt: 'Laasya College of Nursing admission poster' }] },
+      media: howIDidMedia,
       mediaSide: 'left',
       mediaWidth: 0.36,
     },
@@ -57,7 +85,7 @@ export const mtEducational: CaseStudy = {
       title: 'Why I Did',
       icon: 'alert',
       items: ['Improve brand clarity', 'Make services easier to understand', 'Strengthen visual credibility'],
-      media: { ratio: '3 / 4', items: [{ src: whyIDidImage, alt: 'Admission poster displayed on a roadside stand' }] },
+      media: whatIDidMedia,
       mediaSide: 'left',
       mediaWidth: 0.36,
     },

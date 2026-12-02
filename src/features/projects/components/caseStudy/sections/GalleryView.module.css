@@ -1,0 +1,276 @@
+.gallery {
+  /* Card size and how far apart neighbours sit (as a share of the card width). */
+  --card-w: clamp(11rem, 24vw, 19rem);
+  --card-h: calc(var(--card-w) * var(--card-ratio, 1.25));
+  --spread: 0.72;
+  --depth: 160px;
+  --tilt: 38deg;
+  --move: 900ms;
+
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+/* --- stage -------------------------------------------------------------- */
+.stage {
+  position: relative;
+  isolation: isolate;
+  height: calc(var(--card-h) + clamp(6rem, 10vw, 9rem));
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 20px;
+  background: #0e0f0f;
+  perspective: 1400px;
+  touch-action: pan-y;
+  user-select: none;
+  outline: none;
+}
+
+.stage:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+.ambient {
+  position: absolute;
+  inset: -15%;
+  z-index: -2;
+}
+
+.ambientImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: blur(70px) saturate(1.6) brightness(0.7);
+  transform: scale(1.1);
+  transition:
+    opacity 1200ms ease,
+    transform 3000ms var(--ease-out-expo);
+}
+
+.ambientActive {
+  opacity: 0.75;
+  transform: scale(1);
+}
+
+/* Darken the edges + a faint floor line so the posters feel grounded. */
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 55% at 50% 45%, transparent 0%, rgb(8 8 8 / 0.75) 100%),
+    linear-gradient(to bottom, transparent 70%, rgb(8 8 8 / 0.6));
+  pointer-events: none;
+}
+
+.vignette::after {
+  position: absolute;
+  inset: auto 10% 18% 10%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.14), transparent);
+  content: '';
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+
+/* --- cards -------------------------------------------------------------- */
+.card {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  transform: translate(-50%, -50%) translateX(calc(var(--offset) * var(--card-w) * var(--spread)))
+    translateZ(calc(var(--abs) * var(--depth) * -1)) rotateY(calc(var(--sign) * var(--tilt) * -1));
+  filter: brightness(calc(1 - var(--abs) * 0.28)) saturate(calc(1 - var(--abs) * 0.2));
+  transition:
+    transform var(--move) var(--ease-out-expo),
+    filter var(--move) ease,
+    opacity 500ms ease;
+  /* Mirror on the floor (Chromium / Safari; others simply skip it). */
+  -webkit-box-reflect: below 10px linear-gradient(transparent 72%, rgb(255 255 255 / 0.16));
+}
+
+.cardHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cardButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 14px;
+  background: none;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.85);
+  cursor: pointer;
+  transition:
+    border-color 500ms ease,
+    box-shadow 700ms ease,
+    translate 600ms var(--ease-out-expo);
+}
+
+.cardCenter .cardButton {
+  border-color: rgb(198 230 108 / 0.55);
+  box-shadow:
+    0 40px 80px -24px rgb(0 0 0 / 0.9),
+    0 0 0 1px rgb(198 230 108 / 0.2),
+    0 0 60px -10px var(--color-accent-glow);
+  cursor: default;
+}
+
+.card:not(.cardCenter):hover .cardButton {
+  translate: 0 -8px;
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+.cardInner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.08);
+  transition: transform 1600ms var(--ease-out-expo);
+}
+
+.cardInner img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.cardCenter .cardInner {
+  transform: scale(1);
+}
+
+.cardCenter:hover .cardInner {
+  transform: scale(1.04);
+}
+
+/* A diagonal light sweep across the poster as it lands centre stage. */
+.shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.28) 48%,
+    rgb(255 255 255 / 0.08) 54%,
+    transparent 62%
+  );
+  transform: translateX(-120%);
+  animation: gallery-shine 1400ms 250ms var(--ease-out-quart) forwards;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+@keyframes gallery-shine {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* --- footer: caption · dots · arrows ------------------------------------ */
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.counterCurrent {
+  color: var(--color-accent);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  animation: gallery-rise 600ms var(--ease-out-expo) both;
+}
+
+.counterTotal {
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  opacity: 0.55;
+}
+
+.captionText {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--text-sm, 0.9rem);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  animation: gallery-rise 700ms 80ms var(--ease-out-expo) both;
+}
+
+@keyframes gallery-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* --- responsive --------------------------------------------------------- */
+@media (max-width: 767px) {
+  .gallery {
+    --card-w: clamp(9.5rem, 46vw, 13rem);
+    --spread: 0.55;
+    --depth: 120px;
+    --tilt: 30deg;
+  }
+
+  .footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .caption {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardInner,
+  .ambientImg {
+    transition-duration: 0ms;
+  }
+
+  .shine {
+    display: none;
+  }
+
+  .counterCurrent,
+  .captionText {
+    animation: none;
+  }
+}
