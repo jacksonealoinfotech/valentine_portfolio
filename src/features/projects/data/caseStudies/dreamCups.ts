@@ -26,10 +26,12 @@ import posterAll from '@/assets/images/dreamCups/carosel/all 2.png'
 import poster1 from '@/assets/images/dreamCups/carosel/poster 23234.png'
 import poster2 from '@/assets/images/dreamCups/carosel/poster2 3234.png'
 import poster3 from '@/assets/images/dreamCups/carosel/poster 3 2.png'
+import poster5 from '@/assets/images/dreamCups/carosel/poster 5 2.png'
+import poster6 from '@/assets/images/dreamCups/carosel/poster 6 2.png'
 import mockupStrawberry from '@/assets/images/dreamCups/new/Free_iPad_Mockup_2 2.png'
 import mockupLime from '@/assets/images/dreamCups/new/Free_iPad_Mockup_4 2.png'
 import { projectPath } from '@/constants/routes'
-import type { CaseStudy, MediaGroup } from '../../caseStudyTypes'
+import type { CaseStudy, GallerySection, MediaGroup } from '../../caseStudyTypes'
 
 /** Time each image stays on screen in the auto-scrolling carousels. */
 const SLIDE_INTERVAL = 3000
@@ -40,6 +42,27 @@ const carousel = (ratio: string, label: string, images: string[], fit?: MediaGro
   autoplay: SLIDE_INTERVAL,
   items: images.map((src, i) => ({ src, alt: `${label} ${i + 1}`, tone: 'mist' })),
 })
+
+/** The poster coverflow; also shown at the foot of the Dream Cups poster gallery screen. */
+export const posterDesigns: GallerySection = {
+  kind: 'gallery',
+  id: 'poster-designs',
+  title: 'Poster Designs',
+  ratio: '4 / 5',
+  autoplay: SLIDE_INTERVAL,
+  items: [
+    { src: posterKinder, alt: 'Kinder dessert poster', tone: 'cream' },
+    { src: posterLime, alt: 'Lime dessert poster', tone: 'cream' },
+    { src: posterOreo, alt: 'Oreo dessert poster', tone: 'cream' },
+    { src: posterDubai, alt: 'Dubai chocolate dessert poster', tone: 'cream' },
+    { src: posterAll, alt: 'Dream Cups full range poster', tone: 'cream' },
+    { src: poster1, alt: 'Dream Cups poster 1', tone: 'cream' },
+    { src: poster2, alt: 'Dream Cups poster 2', tone: 'cream' },
+    { src: poster3, alt: 'Dream Cups poster 3', tone: 'cream' },
+    { src: poster5, alt: 'Raffaello dessert cup poster', tone: 'cream' },
+    { src: poster6, alt: 'Jordbær (strawberry) dessert cup poster', tone: 'cream' },
+  ],
+}
 
 export const dreamCups: CaseStudy = {
   slug: 'dream-cups',
@@ -175,23 +198,7 @@ export const dreamCups: CaseStudy = {
         { before: 'No positioning', after: 'Premium perception' },
       ],
     },
-    {
-      kind: 'gallery',
-      id: 'poster-designs',
-      title: 'Poster Designs',
-      ratio: '4 / 5',
-      autoplay: SLIDE_INTERVAL,
-      items: [
-        { src: posterKinder, alt: 'Kinder dessert poster', tone: 'cream' },
-        { src: posterLime, alt: 'Lime dessert poster', tone: 'cream' },
-        { src: posterOreo, alt: 'Oreo dessert poster', tone: 'cream' },
-        { src: posterDubai, alt: 'Dubai chocolate dessert poster', tone: 'cream' },
-        { src: posterAll, alt: 'Dream Cups full range poster', tone: 'cream' },
-        { src: poster1, alt: 'Dream Cups poster 1', tone: 'cream' },
-        { src: poster2, alt: 'Dream Cups poster 2', tone: 'cream' },
-        { src: poster3, alt: 'Dream Cups poster 3', tone: 'cream' },
-      ],
-    },
+    posterDesigns,
     {
       kind: 'banner',
       id: 'infographics-metrics',

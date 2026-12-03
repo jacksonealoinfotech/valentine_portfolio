@@ -76,13 +76,9 @@ export default function ProjectsPage() {
               animate={{ opacity: 1, transition: { duration: 0.3 } }}
               exit={{ opacity: 0, y: 12, transition: { duration: 0.22, ease: EASE.in } }}
             >
-              {visible.map((project, position) => (
+              {visible.map((project) => (
                 <li key={project.slug}>
-                  <CaseStudyCard
-                    project={project}
-                    index={PROJECTS.indexOf(project) + 1}
-                    reversed={position % 2 === 1}
-                  />
+                  <CaseStudyCard project={project} />
                 </li>
               ))}
             </m.ul>

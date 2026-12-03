@@ -2,6 +2,7 @@ import { useLoaderData } from 'react-router'
 import { NextCard } from '@/components/common'
 import { Container, ScrollProgress } from '@/components/ui'
 import { galleryCollectionPath } from '@/constants/routes'
+import { GalleryView } from '@/features/projects'
 import { useReveal } from '@/hooks/useReveal'
 import { cn } from '@/utils/cn'
 import { CollectionGrid } from '../components/CollectionGrid'
@@ -36,6 +37,8 @@ export default function GalleryCollectionPage() {
           numbered={collection.numbered}
           layout={collection.layout}
         />
+
+        {collection.carousel && <GalleryView key={`${collection.slug}-carousel`} section={collection.carousel} />}
 
         {next && (
           <div ref={ref} className={cn(styles.next, revealed && 'is-revealed')}>

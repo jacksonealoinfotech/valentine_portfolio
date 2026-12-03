@@ -23,6 +23,7 @@ import dubaiPoster from '@/assets/images/moredesigns/trimmed/4.png'
 import mangoBanner from '@/assets/images/moredesigns/trimmed/5.png'
 import ferreroPoster from '@/assets/images/moredesigns/trimmed/6.png'
 import jordbaerPoster from '@/assets/images/moredesigns/trimmed/7.png'
+import { dreamCupsPosterDesigns } from '@/features/projects'
 import type { GalleryCollection } from '../types'
 
 /**
@@ -95,6 +96,7 @@ const DREAM_CUPS_POSTER: GalleryCollection = {
     { media: { src: ferreroPoster, alt: '“Ferrero Rocher” poster on an advertising column' }, ratio: '1.39 / 1', width: 0.86, align: 'start' },
     { media: { src: jordbaerPoster, alt: '“Jordbær” poster on a tablet' }, ratio: '1.39 / 1', width: 0.86, align: 'end' },
   ],
+  carousel: dreamCupsPosterDesigns,
 }
 
 const COLLECTIONS: Record<string, GalleryCollection> = {

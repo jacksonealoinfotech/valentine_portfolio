@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react'
-import { ArrowUpRight, CalendarDays } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { m } from 'motion/react'
 import { Link } from 'react-router'
-import { Media, SpotlightCard } from '@/components/ui'
+import { Media } from '@/components/ui'
 import { useIntro } from '@/contexts'
 import { useInView } from '@/hooks/useInView'
 import { cn } from '@/utils/cn'
@@ -14,10 +14,6 @@ import styles from './CaseStudyCard.module.css'
 
 export interface CaseStudyCardProps {
   project: Project
-  /** 1-based position, shown as "01". */
-  index?: number
-  /** Puts the media on the left (used to alternate rows). */
-  reversed?: boolean
 }
 
 const textItem = {
@@ -26,11 +22,11 @@ const textItem = {
 }
 
 /**
- * Case-study card: glass surface with a text column and a media column.
- * On entering the viewport the card lifts in, text staggers up, and media
- * curtains open (CSS). Media drifts with scroll where supported.
+ * Case-study card: a lime panel with the label, title and an arrow on top and the
+ * cover below — one wide banner, or a row of tiles when there are several images.
+ * On entering the viewport the card lifts in, text staggers up, and media curtains open (CSS).
  */
-export function CaseStudyCard({ project, index, reversed = false }: CaseStudyCardProps) {
+export function CaseStudyCard({ project }: CaseStudyCardProps) {
   const { isIntroComplete } = useIntro()
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.15 })
   const shown = inView && isIntroComplete
@@ -41,76 +37,53 @@ export function CaseStudyCard({ project, index, reversed = false }: CaseStudyCar
   return (
     <m.div
       ref={ref}
-      className={styles.shell}
       initial={{ opacity: 0, y: 64, scale: 0.98 }}
       animate={shown ? { opacity: 1, y: 0, scale: 1 } : undefined}
       transition={{ duration: 1.1, ease: EASE.outExpo }}
     >
-      <Link to={projectHref(project)} aria-label={`${project.title} — ${cta.toLowerCase()}`} className={styles.link}>
-        <SpotlightCard className={cn(styles.card, reversed && styles.reversed, shown && styles.inView)}>
-          <m.div
-            className={styles.text}
-            initial="hidden"
-            animate={shown ? 'visible' : 'hidden'}
-            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } } }}
-          >
-            <m.p className={styles.topline} variants={textItem}>
-              {index !== undefined && (
-                <span className={styles.index} aria-hidden="true">
-                  {String(index).padStart(2, '0')}
-                </span>
-              )}
-              {label && <span className={styles.label}>{label}</span>}
-            </m.p>
-
+      <Link
+        to={projectHref(project)}
+        aria-label={`${project.title} — ${cta.toLowerCase()}`}
+        className={cn(styles.card, shown && styles.inView)}
+      >
+        <m.div
+          className={styles.head}
+          initial="hidden"
+          animate={shown ? 'visible' : 'hidden'}
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } } }}
+        >
+          <div className={styles.text}>
+            {label && (
+              <m.p className={styles.label} variants={textItem}>
+                {label}
+              </m.p>
+            )}
             <m.h2 className={styles.title} variants={textItem}>
               {project.title}
             </m.h2>
-
             {summary && (
               <m.p className={styles.summary} variants={textItem}>
                 {summary}
               </m.p>
             )}
+          </div>
 
-            {project.tags.length > 0 && (
-              <m.ul className={styles.tags} aria-label="Disciplines" variants={textItem}>
-                {project.tags.map((tag) => (
-                  <li key={tag} className={styles.tag}>
-                    {tag}
-                  </li>
-                ))}
-              </m.ul>
-            )}
+          <m.span className={styles.arrow} variants={textItem} aria-hidden="true">
+            <ArrowUpRight strokeWidth={2.75} />
+          </m.span>
+        </m.div>
 
-            <m.div className={styles.footer} variants={textItem}>
-              <span className={styles.period}>
-                <CalendarDays size={14} strokeWidth={1.75} aria-hidden="true" />
-                {project.period}
-              </span>
-              <span className={styles.cta} aria-hidden="true">
-                {cta}
-                <span className={styles.ctaIcon}>
-                  <ArrowUpRight size={16} strokeWidth={2} />
-                </span>
-              </span>
-            </m.div>
-          </m.div>
-
-          {media.length > 0 && (
-            <div className={cn(styles.media, styles[layout])}>
-              {media.map((item, i) => (
-                <div key={item.alt} className={styles.frame} style={{ '--i': i } as CSSProperties}>
-                  <div className={styles.parallax}>
-                    <div className={styles.zoom}>
-                      <Media src={item.src} alt={item.alt} tone={item.tone} />
-                    </div>
-                  </div>
+        {media.length > 0 && (
+          <div className={cn(styles.media, styles[layout])}>
+            {media.map((item, i) => (
+              <div key={item.alt} className={styles.frame} style={{ '--i': i } as CSSProperties}>
+                <div className={styles.zoom}>
+                  <Media src={item.src} alt={item.alt} tone={item.tone} />
                 </div>
-              ))}
-            </div>
-          )}
-        </SpotlightCard>
+              </div>
+            ))}
+          </div>
+        )}
       </Link>
     </m.div>
   )

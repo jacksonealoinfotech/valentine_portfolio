@@ -1,3 +1,5 @@
+import resumePdf from '@/assets/images/resume/Valentine Starry - Brand Designer .pdf'
+
 /** Static brand content shared across features. Edit copy here, not in components. */
 export const SITE = {
   ownerFirstName: 'Valentine',
@@ -22,10 +24,9 @@ export const SITE = {
     timeZone: 'Asia/Kolkata',
     timeZoneLabel: 'IST · GMT+5:30',
   },
-  /** Leave a value empty until the link exists — the UI shows it as "coming soon". */
-  social: {
-    linkedin: '',
-    instagram: '',
-    resume: '',
+  resume: {
+    url: resumePdf,
+    /** File name the browser saves the download as. */
+    fileName: 'Valentine-Starry-Resume.pdf',
   },
 } as const

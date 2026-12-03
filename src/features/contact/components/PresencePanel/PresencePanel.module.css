@@ -116,26 +116,3 @@ a.row:hover .arrow {
   transform: translate(2px, -2px);
 }
 
-.disabled {
-  cursor: default;
-}
-
-.disabled .label {
-  color: var(--color-text-soft);
-}
-
-.disabled .icon {
-  color: var(--color-text-muted);
-}
-
-.badge {
-  flex-shrink: 0;
-  padding: 0.3rem 0.6rem;
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  color: var(--color-text-muted);
-  font-size: 0.625rem;
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-}

@@ -14,6 +14,14 @@ import interface3 from '@/assets/images/hello/interface3.png'
 import interface4 from '@/assets/images/hello/interface4.png'
 import interface5 from '@/assets/images/hello/interface5.png'
 import interface6 from '@/assets/images/hello/interface6.png'
+import wireframe1 from '@/assets/images/hello/wireframe/1.png'
+import wireframe2 from '@/assets/images/hello/wireframe/2.png'
+import wireframe3 from '@/assets/images/hello/wireframe/3.png'
+import wireframe4 from '@/assets/images/hello/wireframe/4.png'
+import wireframe5 from '@/assets/images/hello/wireframe/5.png'
+import wireframe6 from '@/assets/images/hello/wireframe/6.png'
+import wireframe7 from '@/assets/images/hello/wireframe/7.png'
+import wireframe8 from '@/assets/images/hello/wireframe/8.png'
 import whatIDid1 from '@/assets/images/hello/what i did/1.png'
 import whatIDid2 from '@/assets/images/hello/what i did/2.png'
 import whatIDid3 from '@/assets/images/hello/what i did/3.png'
@@ -180,6 +188,14 @@ export const hello: CaseStudy = {
         { src: interface5, alt: 'Saved categories', tone: 'cream' },
         { src: interface6, alt: 'Etiquette guide', tone: 'cream' },
       ],
+    },
+    {
+      kind: 'screens',
+      id: 'wireframes',
+      title: 'Wireframes',
+      screens: [wireframe1, wireframe2, wireframe3, wireframe4, wireframe5, wireframe6, wireframe7, wireframe8].map(
+        (src, i) => ({ src, alt: `Hello wireframe ${i + 1}`, tone: 'cream' as const }),
+      ),
     },
     {
       kind: 'list',

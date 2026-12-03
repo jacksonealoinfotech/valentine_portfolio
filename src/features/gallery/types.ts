@@ -1,4 +1,4 @@
-import type { ProjectMedia } from '@/features/projects'
+import type { GallerySection, ProjectMedia } from '@/features/projects'
 
 export interface ShowcaseItem {
   /** Also the slug of the collection screen it opens (/gallery/:id). */
@@ -47,4 +47,6 @@ export interface GalleryCollection {
   /** Number the captions "01", "02"… (for sequenced work like a magazine). */
   numbered?: boolean
   items: CollectionItem[]
+  /** A poster coverflow shown below the grid. */
+  carousel?: GallerySection
 }
